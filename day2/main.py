@@ -11,6 +11,12 @@ any_string = "Anything you write"
 any_boolean = True
 print("All the Classes concatenate.")
 print(f"{type(number_int)} : number int\n{type(number_float)} : number float\n{type(any_string)} : str\n{type(any_boolean)} : bool\n")
+print("Example concatenation")
+print("45" + "45")
+print(f"45 + 45")
+print(f"{45 + 45}")
+print(45 + 45) 
+print()
 
 #Converting
 print("Converting")
