@@ -11,6 +11,6 @@ print("Hello" + " " + "My friend")
 # earn to use the Python input() function to collect user input and use it within your code.
 name = input("What is your name:\n")
 if (name.isdigit() == False):
-    print("Yout name is " + name.capitalize())
+    print("Your name is " + name.capitalize())
 else:
     print("It can't be a number")
