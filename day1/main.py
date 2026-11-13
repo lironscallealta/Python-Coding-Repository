@@ -16,4 +16,4 @@ else:
     print("It can't be a number")
     
 # without storage variables.
-print("Hello Mr. " + name + " " + input("And your surname?:\n").capitalize().strip())
+print("Hello Mr. " + name + " " + input("And your surname?:\n").capitalize().strip() + "!")
