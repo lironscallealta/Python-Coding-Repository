@@ -9,11 +9,11 @@ print("Hello World\nHello World")
 print("Hello" + " " + "My friend")
 
 # earn to use the Python input() function to collect user input and use it within your code.
-name = input("What is your name?:\n")
+name = input("What is your name?:\n").strip()
 if (name.isdigit() == False):
     print("Your name is " + name.capitalize())
 else:
     print("It can't be a number")
     
 # without storage variables.
-print("Hello Mr " + input("And your surname?:\n").capitalize())
+print("Hello Mr. " + name + " " + input("And your surname?:\n").capitalize().strip())
