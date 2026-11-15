@@ -1,4 +1,4 @@
-print(r'''
+ART = r'''
 *******************************************************************************
           |                   |                  |                     |
  _________|________________.=""_;=.______________|_____________________|_______
@@ -19,17 +19,7 @@ ____/______/______/______/__"=._o--._   ;o|o;     _._;o;____/______/______/____
 ____/______/______/______/______/_____"=.o|o_.--""___/______/______/______/____
 /______/______/______/______/______/______/______/______/______/______/_____ /
 *******************************************************************************
-''')
-
-"""
-def check(correct_decision: str, question_number: int) -> str:
-    if question_number == 1:
-    while correct_decision not in ["left", "right"] and question_number != 1:
-        correct_decision = input("must be 'left' or 'right: ").lower().rstrip()
-
-    return correct_decision
-"""
-
+'''
 
 def question_to_go(which_question: int) -> bool:
 
@@ -43,7 +33,7 @@ def question_to_go(which_question: int) -> bool:
 
                 return True
             else:
-                print("Fall into a hole.Game Over.")
+                print("Fall into a hole.")
                 return False
         case 2:
             print(
@@ -60,7 +50,7 @@ def question_to_go(which_question: int) -> bool:
 
                 return True
             else:
-                print("You were Attacked by trout. Game Over.")
+                print("You were Attacked by trout.")
                 return False
 
         case 3:
@@ -86,15 +76,12 @@ def question_to_go(which_question: int) -> bool:
         case _:
             return False
 
-
-question_n = 0
-
-print("Welcome to Treasure Island.")
-print("Your mission is to find the treasure.")
-
-question_n += 1
-going_forward = question_to_go(question_n)
-if going_forward == True:
+def game():
+    question_n = 0
+    print(ART)    
+    
+    print("Welcome to Treasure Island.")
+    print("Your mission is to find the treasure.")
     question_n += 1
     going_forward = question_to_go(question_n)
     if going_forward == True:
@@ -102,7 +89,12 @@ if going_forward == True:
         going_forward = question_to_go(question_n)
         if going_forward == True:
             question_n += 1
-if going_forward == False:
-    print("Game Over")
-else:
-    print("you are the best!")
+            going_forward = question_to_go(question_n)
+            if going_forward == True:
+                question_n += 1
+    if not going_forward:
+        print("Game Over")
+    else:
+        print("you are the best!")
+
+game()
