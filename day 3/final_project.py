@@ -35,42 +35,74 @@ def question_to_go(which_question: int) -> bool:
 
     match which_question:
         case 1:
-            left_or_right = input("Type 'left' or 'right").lower().rstrip()
+            print(f"You're at a cross road. Where do you want to go?")
+            left_or_right = input("Type 'left' or 'right:\n").lower().rstrip()
             while left_or_right not in ["left", "right"]:
                 left_or_right = input("It must be 'left' or 'right:\n").lower().rstrip()
             if left_or_right == "left":
-                print("You've come to a lake. There is an island in the middle of the lake.")
+
                 return True
             else:
                 print("Fall into a hole.Game Over.")
                 return False
         case 2:
-            swim_or_wait = input("Type 'wait' to wait for a boat. Type 'swim' to swim across").lower().rstrip()
+            print(
+                "You've come to a lake. There is an island in the middle of the lake."
+            )
+            swim_or_wait = (
+                input("Type 'wait' to wait for a boat. Type 'swim' to swim across\n")
+                .lower()
+                .rstrip()
+            )
             while swim_or_wait not in ["swim", "wait"]:
                 swim_or_wait = input("It must be 'swim' or 'wait':\n").lower().rstrip()
             if swim_or_wait == "wait":
-                print("You arrive at the island unharmed. There is a house with 3 doors")
+
                 return True
             else:
                 print("You were Attacked by trout. Game Over.")
                 return False
-            
-        
+
         case 3:
-            which_door
-            return True
-        
+            print("You arrive at the island unharmed. There is a house with 3 doors")
+            which_door = (
+                input("One red, one yellow and one blue. Which colour do you choose?\n")
+                .lower()
+                .rstrip()
+            )
+
+            if which_door == "yellow":
+                print("you win")
+                return True
+            elif which_door == "red":
+                print("Burned  by fire")
+                return False
+            elif which_door == "blue":
+                print("Eaten by beast")
+                return False
+            else:
+                return False
+
         case _:
             return False
 
 
+question_n = 0
+
 print("Welcome to Treasure Island.")
 print("Your mission is to find the treasure.")
-question_n = 1
-print(f"You're at a cross road. Where do you want to go?")
-first = question_to_go(question_n)
-if first == True:
-    print("")
 
-    
-    
+question_n += 1
+going_forward = question_to_go(question_n)
+if going_forward == True:
+    question_n += 1
+    going_forward = question_to_go(question_n)
+    if going_forward == True:
+        question_n += 1
+        going_forward = question_to_go(question_n)
+        if going_forward == True:
+            question_n += 1
+if going_forward == False:
+    print("Game Over")
+else:
+    print("you are the best!")
