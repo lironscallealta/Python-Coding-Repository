@@ -24,6 +24,8 @@ Your final bill is: $28."""
 
 print("Welcome to Python Pizza Deliveries!")
 size = input("What size pizza do you want? S, M or L: ").upper()
+while size not in ["S", "M", "L"]:
+    size = input("What size pizza do you want? S, M or L: ").upper()
 pepperoni = input("Do you want pepperoni on your pizza? Y or N: ").upper()
 extra_cheese = input("Do you want extra cheese? Y or N: ").upper()
 
@@ -31,26 +33,27 @@ extra_cheese = input("Do you want extra cheese? Y or N: ").upper()
 # TODO: Work out how muchg to add to their bill based on their pepperoni choice.
 # TODO: Work out their final amount based on whether if they want extra cheese.
 
-price = 0
+bill = 0
 
-#Size
+# Size
 if size == "S":
-    price = 15
+    bill = 15
 
 elif size == "M":
-    price = 20
+    bill = 20
 
 else:
-    price = 25
+    bill = 25
 
-#Peperroni
-if size != "S":
-    price += 3
-else:
-    price += 2
+# Peperroni
+if pepperoni == "Y":
+    if size != "S":
+        bill += 3
+    else:
+        bill += 2
 
-#Cheese
+# Cheese
 if extra_cheese == "Y":
-    price += 1
+    bill += 1
 
-print(f"Your final bill is: ${price}")
+print(f"Your final bill is: ${bill}")
