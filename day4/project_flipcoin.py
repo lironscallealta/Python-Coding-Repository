@@ -10,16 +10,13 @@ import artcoin
 
 def user_start(guess_text) -> int:
     """Return 0 for heads or 1 for tails after validating the guess."""
-    guess_index = 0
-
     while guess_text not in ["tails", "heads"]:
         print("Please enter heads or tails:")
         guess_text = input().lower().rstrip()
     if guess_text == "heads":
-        return guess_index
-    else: 
-        guess_index = 1 #tails
-        return guess_index
+        return 0
+
+    return 1
 
 
 def throwing_coin_machine() -> int:
@@ -30,7 +27,6 @@ def throwing_coin_machine() -> int:
 
 def action_machine_prints(coin_result: int) -> None:
     """Show the coin flip animation and reveal the result."""
-    randomness = randint(0, 1)
     print(artcoin.coinflip)
     print("The coin is ", end="")
     time.sleep(1)
@@ -56,15 +52,17 @@ def action_images_user_prints(guess_index: int) -> None:
 
 
 def results(machine: int, user: int) -> int:
-    if user == 0 and machine == 0:
-        print("You guessed correctly! The coin landed on heads.")
+    if user == machine:
+        if machine == 0:
+            side = "heads"
+        else:
+            side = "tails"
+
+        print(f"You guessed correctly! The coin landed on {side}.")
         return 1
-    elif user == 1 and machine == 1:
-        print("You guessed correctly! The coin landed on tails.")
-        return 1
-    else:
-        print("Your guess didn't match the coin flip.")
-        return 0
+
+    print("Your guess didn't match the coin flip.")
+    return 0
 
 
 def game():
