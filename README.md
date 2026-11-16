@@ -1,0 +1,22 @@
+# Python Coding Repository
+
+A collection of Python exercises and terminal projects, organized by day.
+
+## Projects by day
+
+- [Day 1](day1/README.md) introduces strings, input, and variables with a band name generator.
+- [Day 2](day2/README.md) covers data types and arithmetic with a tip calculator.
+- [Day 3](day3/README.md) practices conditionals and logical operators with Treasure Island.
+- [Day 4](day4/README.md) explores random numbers and imports with Heads or Tails.
+
+## Getting started
+
+Use Python 3.10 or newer. The Treasure Island project uses `match`. No third-party packages are needed.
+
+Run scripts from the repository root. For example, to play Heads or Tails:
+
+```console
+python day4/project_flipcoin.py
+```
+
+On Windows, you can also use `py -3` in place of `python`.
