@@ -53,7 +53,7 @@ def action_images_user_prints(guess_index: int) -> None:
     time.sleep(2)
 
 
-def results(machine: int, user: int) -> int:
+def results(machine: int, user: int) -> bool:
     if user == machine:
         if machine == 0:
             side = "heads"
@@ -61,13 +61,13 @@ def results(machine: int, user: int) -> int:
             side = "tails"
 
         print(f"You guessed correctly! The coin landed on {side}.")
-        return 1
+        return True
 
     print("Your guess didn't match the coin flip.")
-    return 0
+    return False
 
 
-def winning_lifes(score_game: int) -> int:
+def winning_lifes(score_game: bool) -> int:
     if score_game:
         return 1
 
@@ -93,6 +93,12 @@ def main():
         action_machine_prints(coin_result)
         score = results(machine=coin_result, user=user_choice)
         LIVES += winning_lifes(score)
+
+        if score:
+            print("You gain +1 life")
+        else:
+            print("You lose 1 life")
+
         still_playing = game_over(LIVES)
 
         if not still_playing:
@@ -101,19 +107,13 @@ def main():
             time.sleep(1)
             print("GAME OVER")
             LIVES = 0
-            want_play = input("Do you want to keep playing?\n[Y/N]").upper().rstrip()
+            want_play = input("Do you want to keep playing?\n[Y/N]\n").upper().rstrip()
             if want_play == "N":
                 print("I hope seeing you soon...")
                 time.sleep(2)
                 break
             if want_play == "Y":
                 continue
-
-        if still_playing == 1:
-            print(f"You gain +1 life")
-            
-        else:
-            print(f"You lose -1 life")
 
     print("GAME OVER")
 
