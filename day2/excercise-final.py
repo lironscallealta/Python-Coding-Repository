@@ -18,4 +18,4 @@ while (people < 0 or people > 15):
     people = int(input("should be a maximum of 10 people?\n"))
 
 result = bill_amount * (1 + tip_amount/100) / people
-print(f"Everyone should pay is: ${round(result,2)}")
+print(f"Everyone should pay: ${round(result,2)}")
