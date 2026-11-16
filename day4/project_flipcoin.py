@@ -1,97 +1,83 @@
 """
-Create a coin flip program using what you have learnt about randomisation in Python.
-It should randomly print "Heads" or "Tails" everytime it is run.
+Guess heads or tails, then see if your guess matches a random coin flip.
 """
 
-from random import randint
 import time
+from random import randint
+
 import artcoin
 
 
-def user_start(user_input) -> int:
-    """
-    users input a tails or heads and
-    it returns a number between 0 or 1
-    0 for heads and 1 for tails
-    """
-    user_digits = 0
+def user_start(guess_text) -> int:
+    """Return 0 for heads or 1 for tails after validating the guess."""
+    guess_index = 0
 
-
-    while user_input not in ["tails", "heads"]:
-        print("please write... choose tails of heads:")
-        user_input = input().lower().rstrip()
-    if user_input == "heads":
-        return user_digits
-    else:
-        user_digits = 1
-        return user_digits
+    while guess_text not in ["tails", "heads"]:
+        print("Please enter heads or tails:")
+        guess_text = input().lower().rstrip()
+    if guess_text == "heads":
+        return guess_index
+    else: 
+        guess_index = 1 #tails
+        return guess_index
 
 
 def throwing_coin_machine() -> int:
-    # Heads 0, Tails
-    """give a random number between 0 and 1 inclusive"""
-    randomness = randint(0, 1)
-    return randomness
+    """Return 0 for heads or 1 for tails at random."""
+    coin_result = randint(0, 1)
+    return coin_result
 
 
-def action_machine_prints(zero_or_one: int) -> None:
-    '''
-    give images of the throwing coin
-    '''
-     # Heads 0, Tails
+def action_machine_prints(coin_result: int) -> None:
+    """Show the coin flip animation and reveal the result."""
     randomness = randint(0, 1)
     print(artcoin.coinflip)
-    print(f"Coin is being throwing ", end="")
+    print("The coin is ", end="")
     time.sleep(1)
-    print(f"is flying now")
+    print("in the air!")
     time.sleep(0.5)
-    print(f"\r.1")
+    print("\r.1")
     time.sleep(1)
-    print(f"\r...2")
+    print("\r...2")
     time.sleep(1.2)
-    print(f"\r......3")
+    print("\r......3")
     time.sleep(2)
-    print("Machine result is: ")
-    print(artcoin.coin_content[zero_or_one]) 
+    print("The coin landed on:")
+    print(artcoin.coin_content[coin_result])
     time.sleep(2)
 
-def action_images_user_prints(user_choose: int) -> None:
-    '''
-    give the result of the throwing coin
-    '''
-     # Heads 0, Tails
 
-    print("You chose")
+def action_images_user_prints(guess_index: int) -> None:
+    """Show the side the player guessed."""
+    print("You guessed:")
     time.sleep(1)
-    print(artcoin.coin_content[user_choose]) 
+    print(artcoin.coin_content[guess_index])
     time.sleep(2)
+
 
 def results(machine: int, user: int) -> int:
-    if (user == 0 and machine == 0):
-       print("You guess. both thrown heads")
-       return 1
+    if user == 0 and machine == 0:
+        print("You guessed correctly! The coin landed on heads.")
+        return 1
     elif user == 1 and machine == 1:
-       print("You guess. both thrown tails")
-       return 1
+        print("You guessed correctly! The coin landed on tails.")
+        return 1
     else:
-       print("You didn't guess what machine thrown")
-       return 0
+        print("Your guess didn't match the coin flip.")
+        return 0
 
 
-
-def game ():
-    user_choice = user_start(input("Take a guess... choose tails of heads:\n").lower().rstrip())
-    machine_throwing = throwing_coin_machine()
+def game():
+    guess = input("Take a guess: heads or tails?\n").lower().rstrip()
+    user_choice = user_start(guess)
+    coin_result = throwing_coin_machine()
     action_images_user_prints(user_choice)
-    action_machine_prints(machine_throwing)
-    score = results(machine=machine_throwing, user=user_choice)
+    action_machine_prints(coin_result)
+    score = results(machine=coin_result, user=user_choice)
     if score:
-        print("you win")
+        print("You win!")
     else:
         print("Game over")
 
+
 game()
-
-
-
-
