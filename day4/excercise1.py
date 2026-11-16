@@ -8,8 +8,8 @@ who_pays_msj = "The one who's gonna pay is"
 
 
 while True:
-    randomness = random.randint(0, 4)
-    who_pays_name = friends[randomness]
+    
+    who_pays_name =  random.choice(friends)
     print("We will playing who's gonna pay the bills today")
     print(f"{who_pays_msj}: {who_pays_name}")
     playing = input("Do you want to keep playing [Y,N]: ").rstrip().upper()
