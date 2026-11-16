@@ -81,7 +81,7 @@ def game_over(is_alive: int) -> bool:
     return False
 
 
-def game():
+def main():
 
     global LIVES
     while True:
@@ -118,4 +118,4 @@ def game():
     print("GAME OVER")
 
 
-game()
+main()
