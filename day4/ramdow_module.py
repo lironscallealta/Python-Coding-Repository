@@ -1,34 +1,26 @@
+"""
+Python modules let you organize code across files and reuse it.
+Use `import module` to access names through the module, or
+`from module import name` to use a specific name directly.
+
+random.random() returns a float in the range 0.0 <= x < 1.0.
+Multiplying that result by 10 gives a float in the range 0.0 <= x < 10.0.
+random.uniform(1, 10) returns a float between 1.0 and 10.0.
+Whether it can return the upper bound depends on floating-point rounding.
+random.randint(1, 100) returns an integer in the range 1 <= x <= 100.
+"""
+
 import random
+
 import my_module
 from my_another_module import list_numbers, playing
 
-any_nymber = random.random()
-
-print(round(any_nymber, 1) * 10)
-print(random.randint(1, 100))
-print(my_module.my_number)
-print(f"{playing}-{list_numbers[1]}")
-
-"""
-Modules in Python
-Python allows us to put code into different files 
-and import that code if needed. This means that we can better
-organise and modularise our code.
-
-You can create a new module simply by creating a new .py file, and
-then you can import variables or functions from that file just by using the import keyword.
-
-Random Floats
-You can generate a random number between 0.0 (inclusive) 
-and 1.0 (not inclusive) using the following code from the random module:
-
-"""
-
+random_number = random.random()
+random_integer = random.randint(1, 100)
 random_float = random.uniform(1, 10)
-# This will generate a random floating point number between 1 and 10.
-"""
-This method may or may not include the upper bound 
-depending on the rounding of the floating point number.
- So it's best represented as:
-a <= random.uniform(a,b) <= b"""
-print(random_float)
+
+print(f"This is a random float from 0.0 up to 10.0: {random_number * 10}")
+print(f"This is a random integer from 1 to 100, inclusive: {random_integer}")
+print(f"This is the value of my_number from my_module: {my_module.my_number}")
+print(f"Playing: {playing}. Second number in list_numbers: {list_numbers[1]}")
+print(f"This is a random float between 1.0 and 10.0: {random_float}")
