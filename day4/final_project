@@ -19,49 +19,83 @@ from art_final_project import rock, paper, scissors
 
 def rock_paper_and_scissors():
 
-    # The same index selects the name and artwork for each move.
-    # Index:  0      1      2
-    move_art = [rock, paper, scissors]
-    moves = ["rock", "paper", "scissors"]
+    score = 0
+    cpu = 0
 
-    computer_choice = randint(0, 2)
-    your_choice = int(
-        input("What do you choose? Enter 0 for rock, 1 for paper, or 2 for scissors.\n")
-    )
+    while not (score > 6 or cpu > 6):
 
-    while not (0 <= your_choice <= 2):
-        your_choice = int(input("Please enter 0, 1, or 2.\n"))
+        # The same index selects the name and artwork for each move.
+        # Index:  0      1      2
+        move_art = [rock, paper, scissors]
+        moves = ["rock", "paper", "scissors"]
 
-    print(f"You chose {moves[your_choice]}.")
-    sleep(1.7)
-    print(move_art[your_choice])
-    print(f"The computer chose {moves[computer_choice]}.")
-    sleep(1.7)
-    print(move_art[computer_choice])
+        computer_choice = randint(0, 2)
+        your_choice = int(
+            input(
+                "What do you choose? Enter 0 for rock, 1 for paper, or 2 for scissors.\n"
+            )
+        )
 
-    # I wrote down these pairs to work out who wins.
-    # Each pair is (your choice, computer choice).
-    # Wins:   (0, 2), (1, 0), (2, 1)
-    # Losses: (0, 1), (1, 2), (2, 0)
-    # A draw happens when both indices match.
-    if your_choice == computer_choice:
-        print("It's a draw!")
+        while not (0 <= your_choice <= 2):
+            your_choice = int(input("Please enter 0, 1, or 2.\n"))
 
-    elif your_choice == 0:
-        if computer_choice == 2:
-            print("You win!")
-        else:
-            print("You lose!")
-    elif your_choice == 1:
-        if computer_choice == 0:
-            print("You win!")
-        else:
-            print("You lose!")
-    elif your_choice == 2:
-        if computer_choice == 1:
-            print("You win!")
-        else:
-            print("You lose!")
+        print(f"You chose {moves[your_choice]}.")
+        sleep(1.7)
+        print(move_art[your_choice])
+        print(f"The computer chose {moves[computer_choice]}.")
+        sleep(1.7)
+        print(move_art[computer_choice])
+
+        # I wrote down these pairs to work out who wins.
+        # Each pair is (your choice, computer choice).
+        # Wins:   (0, 2), (1, 0), (2, 1)
+        # Losses: (0, 1), (1, 2), (2, 0)
+        # A draw happens when both indices match.
+        if your_choice == computer_choice:
+            print("It's a draw!")
+            cpu -= 1
+            score -= 1
+            print("Both lose one point -1")
+
+        elif your_choice == 0:
+            if computer_choice == 2:
+                print("You win!")
+                score += 1
+
+            else:
+                print("You lose!")
+                cpu += 1
+
+        elif your_choice == 1:
+            if computer_choice == 0:
+                print("You win!")
+                score += 1
+            else:
+                print("You lose!")
+                cpu += 1
+
+        elif your_choice == 2:
+            if computer_choice == 1:
+                print("You win!")
+                score += 1
+            else:
+                print("You lose!")
+                cpu += 1
+
+        if score < 0 or cpu < 0:
+            print("is not allowed score less than zero.")
+            if score < 0:
+                score = 0
+
+            if cpu < 0:
+                cpu = 0
+
+        print(f"Your score: {score}\nCPU: {cpu}")
+
+        if score == 6:
+            print("You Beat The machine")
+        elif cpu == 6:
+            print("You loose, so sorry for that...")
 
 
 # __name__ is a special variable that Python creates for each file.
