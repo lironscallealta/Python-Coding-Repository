@@ -13,13 +13,14 @@ def format_name(name: str) -> str:
 
 first_name_man = "Angela Yu"
 second_name_woman = "Jack Bauer"
-first_word = "TRUE"
-second_word = "LOVE"
+
 
 
 def calculate_love_score(name1: str, name2: str) -> int:
     name1 = format_name(name1)
     name2 = format_name(name2)
+    first_word = "TRUE"
+    second_word = "LOVE"
 
     true_count = 0
 
