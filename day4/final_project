@@ -22,7 +22,7 @@ def rock_paper_and_scissors():
     score = 0
     cpu = 0
 
-    while not (score > 6 or cpu > 6):
+    while not (score >= 4 or cpu >= 4):
 
         # The same index selects the name and artwork for each move.
         # Index:  0      1      2
@@ -40,10 +40,10 @@ def rock_paper_and_scissors():
             your_choice = int(input("Please enter 0, 1, or 2.\n"))
 
         print(f"You chose {moves[your_choice]}.")
-        sleep(1.7)
+        sleep(0.8)
         print(move_art[your_choice])
         print(f"The computer chose {moves[computer_choice]}.")
-        sleep(1.7)
+        sleep(1.5)
         print(move_art[computer_choice])
 
         # I wrote down these pairs to work out who wins.
@@ -53,9 +53,9 @@ def rock_paper_and_scissors():
         # A draw happens when both indices match.
         if your_choice == computer_choice:
             print("It's a draw!")
-            cpu -= 1
-            score -= 1
-            print("Both lose one point -1")
+            cpu -= 0.5
+            score -= 0.5
+            print("Both lose one point -0.5")
 
         elif your_choice == 0:
             if computer_choice == 2:
@@ -84,17 +84,20 @@ def rock_paper_and_scissors():
 
         if score < 0 or cpu < 0:
             print("is not allowed score less than zero.")
+            
             if score < 0:
+                print(f"Score reset to you")
                 score = 0
 
             if cpu < 0:
+                print(f"Score reset to CPU")
                 cpu = 0
 
         print(f"Your score: {score}\nCPU: {cpu}")
 
-        if score == 6:
+        if score <= 4:
             print("You Beat The machine")
-        elif cpu == 6:
+        elif cpu <= 4:
             print("You loose, so sorry for that...")
 
 
@@ -107,5 +110,8 @@ def rock_paper_and_scissors():
 # The game does not start automatically, so the importing file can choose
 # when to call empiezo_juego().
 
+print("Wellcome! Whoever reach 4 point WINS!")
+print("listen carrefully... You may find many dificulties...")
+print("Getting Ready!")
 if __name__ == "__main__":
     rock_paper_and_scissors()
