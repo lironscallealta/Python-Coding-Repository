@@ -1,61 +1,77 @@
-from art_final_project import paper, scissors, rock
+"""
+Play a round of rock, paper, scissors against the computer.
+
+I used this small example to understand how nested lists work:
+
+    a, b, c = "a", "b", "c"
+    art_game = [[a], [b], [c]]
+    print(art_game[0][0])  # a
+
+Each move now has one piece of artwork, so a flat list lets me use
+the move's index directly.
+"""
+
 from random import randint
 from time import sleep
 
-""" I use as example this little list to trying how work list to better implementation
-a= "a"
-b="b"
-c= "c"
-art_game = [[a], [b], [c]]
-print(art_game)"""
-#              0       1         2
-# art_game = [[rock], [paper], [scissors]]
-content = ["rock", "paper", "scissors"]
-
-"""who win. I work out in a guide to understand who should win
-# Beating = 0-2, 1-0, 2,1
-# Lossing = 0-1, 1-2, 2-0
-"""
+from art_final_project import rock, paper, scissors
 
 
 def rock_paper_and_scissors():
-    
-    #Variables
-    art_game = [[rock], [paper], [scissors]]
-    content = ["rock", "paper", "scissors"]
+
+    # The same index selects the name and artwork for each move.
+    # Index:  0      1      2
+    move_art = [rock, paper, scissors]
+    moves = ["rock", "paper", "scissors"]
 
     computer_choice = randint(0, 2)
     your_choice = int(
-        input("What do you choose? Type 0 for Rock, 1 for Paper or 2 for Scissors\n")
+        input("What do you choose? Enter 0 for rock, 1 for paper, or 2 for scissors.\n")
     )
 
     while not (0 <= your_choice <= 2):
-        your_choice = int(input("choose between 0 until 2\n"))
+        your_choice = int(input("Please enter 0, 1, or 2.\n"))
 
-    print(f"You choose {content[your_choice]}")
+    print(f"You chose {moves[your_choice]}.")
     sleep(1.7)
-    print(art_game[your_choice][0])
-    print(f"computer chose {content[computer_choice]}")
+    print(move_art[your_choice])
+    print(f"The computer chose {moves[computer_choice]}.")
     sleep(1.7)
-    print(art_game[computer_choice][0])
+    print(move_art[computer_choice])
 
+    # I wrote down these pairs to work out who wins.
+    # Each pair is (your choice, computer choice).
+    # Wins:   (0, 2), (1, 0), (2, 1)
+    # Losses: (0, 1), (1, 2), (2, 0)
+    # A draw happens when both indices match.
     if your_choice == computer_choice:
-        print("Is a drawn")
+        print("It's a draw!")
 
     elif your_choice == 0:
         if computer_choice == 2:
-            print("You win")
+            print("You win!")
         else:
-            print("You lose")
+            print("You lose!")
     elif your_choice == 1:
         if computer_choice == 0:
-            print("you win")
+            print("You win!")
         else:
-            print("you lose")
+            print("You lose!")
     elif your_choice == 2:
         if computer_choice == 1:
-            print("you win")
+            print("You win!")
         else:
-            print("you lose")
-    else:
-        print("you lose")
+            print("You lose!")
+
+
+# __name__ is a special variable that Python creates for each file.
+#
+# When you run this file directly, Python sets __name__ to "__main__",
+# so the game starts.
+#
+# When another file imports this file, __name__ is set to the module name.
+# The game does not start automatically, so the importing file can choose
+# when to call empiezo_juego().
+
+if __name__ == "__main__":
+    rock_paper_and_scissors()
