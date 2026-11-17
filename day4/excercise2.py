@@ -1,27 +1,16 @@
 """
 Love Calculator
-This is a difficult challenge!
 
-You are going to write a function called calculate_love_score() that tests the compatibility between two names.
-To work out the love score between two people:
-
-1. Take both people's names and check for the number of times the letters in
-the word TRUE occurs.
-
-2. Then check for the number of times the letters in the word LOVE occurs.
-
-3. Then combine these numbers to make a 2 digit number and print it out.
-
-WORD TRUE AND LOVE
+1. Count how many times the letters in TRUE appear in both names.
+2. Count how many times the letters in LOVE appear in both names.
+3. Combine the two counts to get the final score.
 """
 
 
-# Format
 def format_name(name: str) -> str:
     return name.upper().strip().replace(" ", "")
 
 
-# Varibales
 first_name_man = "Angela Yu"
 second_name_woman = "Jack Bauer"
 first_word = "TRUE"
@@ -31,38 +20,41 @@ second_word = "LOVE"
 def calculate_love_score(name1: str, name2: str) -> int:
     name1 = format_name(name1)
     name2 = format_name(name2)
-    love_score = 0
+
+    true_count = 0
 
     for letter in name1:
-
         for x in first_word:
-
             if letter == x:
-                love_score += 1
+                true_count += 1
 
     for letter in name2:
-
         for x in first_word:
-
             if letter == x:
-                love_score += 1
+                true_count += 1
 
-    true_score = 0
+    love_count = 0
 
     for letter in name1:
-
         for i in second_word:
-
             if letter == i:
-                true_score += 1
+                love_count += 1
 
     for letter in name2:
-
         for i in second_word:
-
             if letter == i:
-                true_score += 1
-    score = f"{love_score}{true_score}"
+                love_count += 1
+
+    if true_count >= 3 and love_count >= 3:
+        print("You've got good chemistry!")
+    elif true_count >= 3:
+        print("Lots of TRUE and a little LOVE!")
+    elif love_count >= 3:
+        print("Lots of LOVE and a little TRUE!")
+    else:
+        print("There's just a little spark.")
+
+    score = f"{true_count}{love_count}"
     return int(score)
 
 
