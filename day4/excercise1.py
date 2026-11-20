@@ -4,6 +4,7 @@ import random
 from time import sleep
 
 def play_who_pays(friends: list[str]) -> None:
+    # Keep the original list available when removing friends during the game.
     friends = friends.copy()
     who_pays_message = "Here's who's paying"
 
@@ -22,6 +23,7 @@ def play_who_pays(friends: list[str]) -> None:
         print("Let's see who's paying the bill today!")
         print(f"{who_pays_message}: {who_pays_name}")
         playing = input("Do you want to keep playing [Y/N]: ").rstrip().upper()
+        # Ask again until the answer is Y or N.
         while playing not in ["Y", "N"]:
             playing = input("Do you want to keep playing [Y/N]: ").rstrip().upper()
         if playing == "N":
@@ -30,6 +32,7 @@ def play_who_pays(friends: list[str]) -> None:
 
         print(f"{who_pays_name} is out of the next round.")
         sleep(1)
+        # Remove the selected friend so they cannot be picked in the next round.
         friends.remove(who_pays_name)
 
 
