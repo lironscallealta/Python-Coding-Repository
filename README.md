@@ -16,7 +16,20 @@ Use Python 3.10 or newer. The Treasure Island project uses `match`. No third-par
 Run scripts from the repository root. For example, to play Heads or Tails:
 
 ```console
-python day4/project_flipcoin.py
+python day4/projects/heads_or_tails/project_flipcoin.py
 ```
 
 On Windows, you can also use `py -3` in place of `python`.
+
+## Folder organization
+
+Each day keeps its own examples, exercises, and projects:
+
+- `practice/`: notes and small examples.
+- `exercises/`: focused exercises.
+- `projects/<project_name>/`: each project and its supporting modules.
+- [Spanish Day 1](espanol/dia1/README.md): the translated examples, organized in `practica/`, `ejercicios/`, and `proyectos/`.
+
+Run the Python files directly using their paths from the repository root.
+Supporting modules stay beside the script that imports them. These folders
+organize standalone scripts; they do not require installation as a package.
