@@ -29,6 +29,7 @@ Each day keeps its own examples, exercises, and projects:
 - `exercises/`: focused exercises.
 - `projects/<project_name>/`: each project and its supporting modules.
 - [Spanish Day 1](espanol/dia1/README.md): the translated examples, organized in `practica/`, `ejercicios/`, and `proyectos/`.
+- [Spanish Day 2](espanol/dia2/README.md): translated data types, arithmetic exercises, and the tip calculator.
 
 Run the Python files directly using their paths from the repository root.
 Supporting modules stay beside the script that imports them. These folders
