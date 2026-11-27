@@ -17,6 +17,7 @@ This will make the password more difficult for hackers to crack.
 The essential skill of a good programmer is using Google to find what you need. 
 Your brain is for thinking, not memorising functions! You will need to Google to solve this project on the hard level. If you get stuck, check the hint below for what to Google.
 '''
+import random
 
 letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
 numbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
@@ -38,5 +39,23 @@ for symbol in range(nr_symbols):
 
 for number in range(nr_numbers):
     password += numbers[number]
-print(password)
+print(f"lenght password: {len(password)} password: {password}")
+
+#Hard Version
+
+password = list(password)
+new_password = []
+
+while True:
+    randomness = random.choice(password)
+    if randomness not in new_password:
+        new_password += randomness
+    if len(new_password) == len(password):
+        break
+print(f"lenght password: {len(new_password)} new password: {new_password}")
+
+new_password_string =""
+for letter in new_password:
+    new_password_string += letter
+print(f"This is the new password: {new_password_string}")
 
