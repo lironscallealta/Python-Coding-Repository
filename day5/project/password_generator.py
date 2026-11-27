@@ -23,10 +23,18 @@ letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n',
 numbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
 symbols = ['!', '#', '$', '%', '&', '(', ')', '*', '+']
 
+number_input = int(input("number: "))
+print( number_input % len(numbers) )
+
+
 print("Welcome to the PyPassword Generator!")
 nr_letters = int(input("How many letters would you like in your password?\n"))
 nr_symbols = int(input(f"How many symbols would you like?\n"))
 nr_numbers = int(input(f"How many numbers would you like?\n"))
+
+
+
+
 
 #Easy Version
 password = ""
@@ -41,7 +49,7 @@ for number in range(nr_numbers):
     password += numbers[number]
 print(f"lenght password: {len(password)} password: {password}")
 
-#Hard Version
+#changing password to random
 
 password = list(password)
 new_password = []
@@ -58,4 +66,31 @@ new_password_string =""
 for letter in new_password:
     new_password_string += letter
 print(f"This is the new password: {new_password_string}")
+
+#Hard version
+hard_password = ""
+
+
+for letter in range(nr_letters):
+    while True:
+        letter_random = random.choice(letters)
+        if letter_random not in password:
+            hard_password += letter_random
+            break
+        
+
+for symbol in range(nr_symbols):
+     while True:
+            symbol_random = random.choice(symbols)
+            if symbol_random not in password:
+                hard_password += symbol_random
+                break
+
+for number in range(nr_numbers):
+         while True:
+            number_random = random.choice(numbers)
+            if number_random not in password:
+                hard_password += number_random
+                break
+print(f"lenght password: {len(hard_password)} password: {hard_password}")
 
