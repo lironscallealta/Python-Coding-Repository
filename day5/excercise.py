@@ -15,3 +15,10 @@ for i in range(len(student_scores) - 1):
         max = student_scores[i]
 
 print(f"manually max: {max}")
+
+max2 = student_scores[0]
+for score in student_scores:
+    if score > max2:
+        max2 = score
+
+print(f"manually max: {max2}")
