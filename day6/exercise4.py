@@ -113,6 +113,8 @@ while not game_over:
     if not lives:
         print("you lose")
         game_over = True
+        continue
+
         
     print(f"lives: {lives}")
     print(stages[lives])
