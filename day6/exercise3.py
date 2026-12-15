@@ -1,4 +1,5 @@
 import random
+
 word_list = ["aardvark", "baboon", "camel"]
 
 chosen_word = random.choice(word_list)
@@ -15,8 +16,10 @@ print(placeholder)
 
 
 guessed_words = ""
+game_over = False
 
-while True:
+while not game_over:
+    
     display = ""
     guess = input("Guess a letter: ").lower()
     for letter in chosen_word:
@@ -27,8 +30,13 @@ while True:
         elif letter == guess:
             display += letter
             guessed_words += letter
-            
+
         else:
             display += "_"
 
     print(display)
+
+    if display == chosen_word:
+        game_over = True
+
+print("you win")
