@@ -66,13 +66,13 @@ def encrypt(original_text: str, shift_amount: int) -> list | str:
 
 
 def decrypt(original_text: str, shift_amount: int) -> str:
-    cipher_text = ""
+    output_text = ""
     for letter in original_text:
-        shifted_position = abs(alphabet.index(letter) - shift_amount)
+        shifted_position = alphabet.index(letter) - shift_amount
         shifted_position %= len(alphabet)
-        cipher_text += alphabet[shifted_position]
-    print(f"Here is the dencoded result: {cipher_text}")
-    return cipher_text
+        output_text += alphabet[shifted_position]
+        print(f"Here is the dencoded result: {output_text}")
+    return output_text
 
 
 def ceaser(direccion_input):
