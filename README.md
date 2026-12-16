@@ -32,6 +32,8 @@ Each day keeps its own examples, exercises, and projects:
 - [Spanish Day 1](espanol/dia1/README.md): the translated examples, organized in `practica/`, `ejercicios/`, and `proyectos/`.
 - [Spanish Day 2](espanol/dia2/README.md): translated data types, arithmetic exercises, and the tip calculator.
 - [Spanish Day 3](espanol/dia3/README.md): translated conditionals, logical operators, pizza orders, and Treasure Island.
+- [Spanish Day 6](espanol/dia6/README.md): translated Hangman exercises and project.
+- [Spanish Day 7](espanol/dia7/README.md): translated Love Calculator and Caesar cipher.
 
 Run the Python files directly using their paths from the repository root.
 Supporting modules stay beside the script that imports them. These folders

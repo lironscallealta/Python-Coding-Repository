@@ -56,6 +56,7 @@ def caesar(original_text, shift_amount, encode_or_decode):
 # TODO-3: Can you figure out a way to restart the cipher program?
 
 restart = "yes"
+
 while restart != "no":
     direction = input("Type 'encode' to encrypt, type 'decode' to decrypt:\n").lower()
     text = input("Type your message:\n").lower()
