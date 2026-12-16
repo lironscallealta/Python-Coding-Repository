@@ -30,9 +30,41 @@ Test the function by calling it with names written directly in your code.
 """
 
 def calculate_love_score(name1: str, name2: str) -> None:
-    # Write your code here
-    pass
+    word_true = "TRUE"
+    word_love = "LOVE"
+    score_true = 0
+    score_love = 0
+
+    for letter in word_true: #TRUE
+        for letter2 in name1.upper().strip(): #ANGELA
+            if letter2 == letter:
+                score_true +=1
+
+    for letter in word_true: #TRUE
+        for letter2 in name2.upper().strip(): #JACK
+            if letter2 == letter:
+                score_true +=1
+
+    for letter in word_love: #LOVE
+        for letter2 in name1.upper().strip(): #ANGELA
+            if letter2 == letter:
+                score_love +=1
+
+
+    for letter in word_love: #LOVE
+        for letter2 in  name2.upper().strip(): #JACK
+            if letter2 == letter:
+                score_love +=1
+
+
+
+
+    result = f"{score_true}{score_love}"
+    result = int(result)
+    print(result)
+
+    
 
 
 # Test the function with hard-coded names.
-calculate_love_score("Kanye West", "Kim Kardashian")
+calculate_love_score("Angela Yu", "Jack Bauer")
