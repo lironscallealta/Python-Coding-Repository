@@ -75,11 +75,15 @@ def decrypt(original_text: str, shift_amount: int) -> str:
     return output_text
 
 
-def ceaser(direccion_input):
-    if direccion_input == "encode":
+def ceaser(encode_or_decode):
+    if encode_or_decode == "encode":
         encrypt(original_text=text, shift_amount=shift)
-    elif direccion_input == "decode":
+    elif encode_or_decode == "decode":
         decrypt(text, shift)
+
+def ceaser_itself(encode_or_decode: str, )
+
+
 number = ""
 while not number == "1":
     
@@ -89,5 +93,5 @@ while not number == "1":
     text = input("Type your message:\n").lower()
     shift = int(input("Type the shift number:\n"))
 
-    ceaser(direccion_input = direction)
+    ceaser(encode_or_decode = direction)
     number = input("type 1 to exit\n:")
