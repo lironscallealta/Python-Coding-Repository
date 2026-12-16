@@ -58,5 +58,22 @@ def encrypt(original_text: str, shift_amount: int) -> list | str:
 
     return word_itself
 
+def decrypt(original_text: str, shift_amount: int) -> list | str:
+    text_separated = list(original_text)
+    word_encrypt_list = []
+    word_itself = ""
+
+    for letter in text_separated:
+
+        saving_index = alphabet.index(letter)
+        saving_index -= shift_amount
+        calculation = len(alphabet)
+        word_encrypt_list.append(alphabet[saving_index % calculation])
+        word_itself = "".join(word_encrypt_list)
+
+    return word_itself
+
+
+
 
 print(encrypt(text, shift))
