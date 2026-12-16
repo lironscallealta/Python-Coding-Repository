@@ -9,6 +9,8 @@ A collection of Python exercises and terminal projects, organized by day.
 - [Day 3](day3/README.md) practices conditionals and logical operators with Treasure Island.
 - [Day 4](day4/README.md) explores random numbers and imports with Heads or Tails.
 - [Day 5](day5/README.md) practices loops, Gauss, FizzBuzz, and a password generator.
+- [Day 6](day6/README.md) builds up to the Hangman game.
+- [Day 7](day7/README.md) practices functions and the Caesar cipher.
 
 ## Getting started
 
