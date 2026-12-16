@@ -23,8 +23,11 @@ correct_letters = []
 while not game_over:
 
     # TODO-6: - Update the code below to tell the user how many lives they have left.
-    print("****************************<???>/6 LIVES LEFT****************************")
+    print(f"**************************{lives} Lives Left ***************************")
+
     guess = input("Guess a letter: ").lower()
+    while len(guess) > 1:
+        guess = input(f"Lengh must be longer than\nGuess a letter: ").lower()
 
     # TODO-4: - If the user has entered a letter they've already guessed, print the letter and let them know.
 
@@ -34,6 +37,7 @@ while not game_over:
         if letter == guess:
             display += letter
             correct_letters.append(guess)
+            print(f"You have guessed the letter {letter}!\nkeep going on this way!")
         elif letter in correct_letters:
             display += letter
         else:
@@ -46,12 +50,14 @@ while not game_over:
 
     if guess not in chosen_word:
         lives -= 1
+        print(f"the letter {guess} is not in the chosen words")
 
         if lives == 0:
             game_over = True
 
             # TODO 7: - Update the print statement below to give the user the correct word they were trying to guess.
             print(f"***********************YOU LOSE**********************")
+            print(f"***************The word was {chosen_word}************")
 
     if "_" not in display:
         game_over = True
