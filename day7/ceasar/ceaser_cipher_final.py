@@ -55,12 +55,14 @@ def caesar(original_text, shift_amount, encode_or_decode):
 
 # TODO-3: Can you figure out a way to restart the cipher program?
 
-restart = "yes"
+should_continue = True
 
-while restart != "no":
+while should_continue == True:
     direction = input("Type 'encode' to encrypt, type 'decode' to decrypt:\n").lower()
     text = input("Type your message:\n").lower()
     shift = int(input("Type the shift number:\n"))
 
     caesar(original_text=text, shift_amount=shift, encode_or_decode=direction)
-    restart = input("Do you want to continue?: yes? not? ").lower()
+    restart = input("Do you want to continue?: yes? no? ").lower()
+    if restart == "no":
+        should_continue = False
