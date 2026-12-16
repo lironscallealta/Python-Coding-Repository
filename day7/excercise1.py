@@ -36,24 +36,24 @@ def calculate_love_score(name1: str, name2: str) -> None:
     score_love = 0
 
     for letter in word_true: #TRUE
-        for letter2 in name1.upper().strip(): #ANGELA
-            if letter2 == letter:
+        for letter_name in name1.upper().strip(): #ANGELA
+            if letter_name == letter:
                 score_true +=1
 
     for letter in word_true: #TRUE
-        for letter2 in name2.upper().strip(): #JACK
-            if letter2 == letter:
+        for letter_name in name2.upper().strip(): #JACK
+            if letter_name == letter:
                 score_true +=1
 
     for letter in word_love: #LOVE
-        for letter2 in name1.upper().strip(): #ANGELA
-            if letter2 == letter:
+        for letter_name in name1.upper().strip(): #ANGELA
+            if letter_name == letter:
                 score_love +=1
 
 
     for letter in word_love: #LOVE
-        for letter2 in  name2.upper().strip(): #JACK
-            if letter2 == letter:
+        for letter_name in  name2.upper().strip(): #JACK
+            if letter_name == letter:
                 score_love +=1
 
 
