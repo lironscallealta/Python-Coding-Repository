@@ -62,6 +62,11 @@ def divide(n1, n2):
     return n1 / n2
 
 
+# Example
+my_favourite_calculation = add
+
+# Lenguages
+
 # French
 additionner = add
 soustraire = subtract
@@ -79,3 +84,16 @@ summar = add
 restar = subtract
 multiplicar = multiply
 dividir = divide
+
+operations = ["+", "-", "*", "/"]
+operation = {"+": add, "-": subtract, "*": multiply, "/": divide}
+
+
+
+choose_operation = input("write operation: ")
+while choose_operation not in operations:
+    choose_operation = input(f"write among this operations: {operations}:\n")
+
+
+#print(operation[choose_operation])
+
