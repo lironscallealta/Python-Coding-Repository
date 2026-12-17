@@ -1,43 +1,24 @@
 """
 Calculator Program
+Goal: Build a calculator for addition, subtraction, multiplication, and division.
+Demo: https://appbrewery.github.io/python-day10-demo/
 
-Goal:
-Build a calculator that can perform addition, subtraction,
-multiplication, and division.
-
-Demo:
-https://appbrewery.github.io/python-day10-demo/
-
-Storing Functions as Values:
+Functions as values:
 A function can be stored in a variable and called through that variable.
-
-Example:
-def add(n1, n2):
-    return n1 + n2
-
-my_favourite_calculation = add
-my_favourite_calculation(3, 5)  # Returns 8
+Example: my_favourite_calculation = add
 
 PAUSE 1:
 Write the subtract(), multiply(), and divide() functions.
 
 PAUSE 2:
-Create a dictionary that uses the mathematical operators as keys
-and the corresponding functions as values:
-"+", "-", "*", "/".
+Create a dictionary that maps "+", "-", "*", and "/" to their functions.
 
 PAUSE 3:
-Use the dictionary to perform a calculation.
-For example, use it to multiply 4 by 8.
+Use the dictionary to calculate 4 * 8.
 
-Program Functionality:
-- Ask the user for the first number.
-- Ask the user to choose an operator: +, -, *, or /.
-- Ask the user for the second number.
-- Calculate and display the result using the chosen operator.
-- Ask whether the user wants to continue with the previous result.
-- If yes, use the previous result as the first number and continue.
-- If no, start a new calculation and clear the previous result.
+Functionality:
+- Ask for two numbers and a mathematical operator, then display the result.
+- Ask whether to continue using the previous result or start a new calculation.
 - Display the logo from art.py.
 """
 
@@ -66,7 +47,6 @@ def divide(n1, n2):
 my_favourite_calculation = add
 
 # Lenguages
-
 # French
 additionner = add
 soustraire = subtract
@@ -85,15 +65,22 @@ restar = subtract
 multiplicar = multiply
 dividir = divide
 
-operations = ["+", "-", "*", "/"]
-operation = {"+": add, "-": subtract, "*": multiply, "/": divide}
+while True:
+    operations = ["+", "-", "*", "/"]
+    operation = {"+": add, "-": subtract, "*": multiply, "/": divide}
 
+    number1 = int(input("Choose first number: "))
+    number2 = int(input("Choose second number: "))
 
+    choose_operation = input("write operation: ")
+    while choose_operation not in operations:
+        choose_operation = input(f"write among this operations: {operations}:\n")
 
-choose_operation = input("write operation: ")
-while choose_operation not in operations:
-    choose_operation = input(f"write among this operations: {operations}:\n")
+    result = operation[choose_operation](number1, number2)
+    print(result)
 
+    continue_or_not = input("Do you want to continue").upper()
+    if continue_or_not != "YES":
+        break
 
-#print(operation[choose_operation])
-
+print("Good bye")
