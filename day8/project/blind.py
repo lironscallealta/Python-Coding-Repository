@@ -39,23 +39,25 @@ while should_continue:
     user = user_format()
     name = user["name"]
     surname = user["surname"]
-    full_name_str = name["full name"]
-    sex = name["mr or ms"]
+    full_name_str = user["full name"]
+    sex = user["mr or ms"]
     should_continue = False
     bid_amount = bid()
     information_bids = {}
     higgest_bid = {}
+    go_on = ""
 
     information_bids[full_name_str] = bid_amount
 
     print(f"Wellcome {sex}. {surname}")
 
-    go_on = input("Are there any other bidders? Type 'yes or 'no'.").upper().strip()
+    
 
     while not go_on in ["YES", "NO"]:
-        go_on = input("Are there any other bidders? Type 'yes or 'no'.").upper().strip()
+        go_on = input("Are there any other bidders? Type 'yes or 'no'.").strip().upper()
         if go_on == "NO":
             should_continue = False
+            
 
     amount_higgest = 0
     name_higgest = ""
@@ -65,6 +67,6 @@ while should_continue:
         if  amount > amount_higgest:
             amount_higgest = amount
             name_higgest = name
-            
-    if not should_continue:
-        print(f"The bid who wins is {name_higgest} with ${higgest_bid}")
+
+    if  should_continue == False:
+        print(f"The bid who wins is {name_higgest} with ${amount_higgest}")
