@@ -24,9 +24,12 @@ import art
 print(art.logo)
 
 # TODO-1: Ask the user for input
+# TODO-2: Save data into dictionary {name: price}
+# TODO-3: Whether if new bids need to be added
+# TODO-4: Compare bids in dictionary
 
 
-def user_format() -> list:
+def user_format() -> dict:
 
     name_user = input("What is your name?: ").capitalize()
     while not name_user.isalpha() or name_user.isspace():
@@ -38,25 +41,23 @@ def user_format() -> list:
         print(f"Something went wrong please write your name correctly")
         surname_user = input("What is your surnema?: ").capitalize()
 
-    user = [name_user, surname_user]
-    return user
+    full_name_str = name_user + " " + surname_user
+    user_last_word = name_user[-1]
 
+    # if user_last_word in ["a"]:
+    #     wellcome_man = f"Wellcome Ms. {surname}"
+    #     print(wellcome_man)
+    # else:
+    #     wellcome_woman = f"Wellcome Mr. {surname}"
+    #     print(wellcome_woman)
 
-user = user_format()
-name = user[0]
-surname = user[1]
-user_last_word = name[-1]
-full_name_str = f"{name} {surname}"
-
-if user_last_word in ["a"]:
-    wellcome_man = f"Wellcome Ms. {name}"
-    print(wellcome_man)
-else:
-    wellcome_woman = f"Wellcome Mr. {name}"
-    print(wellcome_woman)
-
-
-# TODO-2: Save data into dictionary {name: price}
+    user_information = {
+        "name": name_user,
+        "surname": surname_user,
+        "last word": user_last_word,
+        "full name": full_name_str,
+    }
+    return user_information
 
 
 def bid() -> int:
@@ -68,7 +69,29 @@ def bid() -> int:
     return int(your_bid)
 
 
-your_bid = bid()
+user = user_format()
+name = user[0]
+surname = user[1]
+user_last_word = name[-1]
+full_name_str = name + " " + surname
 
-# TODO-3: Whether if new bids need to be added
-# TODO-4: Compare bids in dictionary
+if user_last_word in ["a"]:
+    wellcome_man = f"Wellcome Ms. {surname}"
+    print(wellcome_man)
+else:
+    wellcome_woman = f"Wellcome Mr. {surname}"
+    print(wellcome_woman)
+
+
+bid_amount = bid()
+information = {}
+information[full_name_str] = bid_amount
+
+
+go_on = input("Are there any other bidders? Type 'yes or 'no'.").upper().strip()
+
+should_continue = False
+while not go_on == "YES":
+    go_on = input("Are there any other bidders? Type 'yes or 'no'.").upper().strip()
+    if go_on == "YES":
+        should_continue = True
