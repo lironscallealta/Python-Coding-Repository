@@ -41,7 +41,7 @@ while should_continue:
     full_name_str = user["full name"]
     sex = user["mr or ms"]
     bid_amount = bid()
-    go_on = "" 
+    go_on = ""
     information_bids[full_name_str] = bid_amount
 
     print(f"Wellcome {sex}. {surname}")
@@ -50,23 +50,12 @@ while should_continue:
         go_on = input("Are there any other bidders? Type 'yes or 'no'.").strip().upper()
         if go_on == "NO":
             should_continue = False
-   
 
     bidders = higgest_bid_def(information_bids)
-    higgest_name = bidders[0]    
+    higgest_name = bidders[0]
     higgest_amount = bidders[1]
 
     information_bids[higgest_name] = higgest_amount
-    
-    
-    # for name in information_bids:
-    #     amount = information_bids[name]
-    #     if amount > amount_higgest:
-    #         amount_higgest = amount
-    #         name_higgest = name
 
     if should_continue == False:
         print(f"The bid who wins is {higgest_name} with ${higgest_amount}")
-
-
-  
