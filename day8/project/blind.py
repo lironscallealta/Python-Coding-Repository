@@ -44,21 +44,20 @@ def user_format() -> dict:
     full_name_str = name_user + " " + surname_user
     user_last_word = name_user[-1]
 
-    # if user_last_word in ["a"]:
-    #     wellcome_man = f"Wellcome Ms. {surname}"
-    #     print(wellcome_man)
-    # else:
-    #     wellcome_woman = f"Wellcome Mr. {surname}"
-    #     print(wellcome_woman)
+    if user_last_word in ["a"]:
+        mr_or_ms = "Ms"
+
+    else:
+        mr_or_ms = "Mr"
 
     user_information = {
         "name": name_user,
         "surname": surname_user,
         "last word": user_last_word,
         "full name": full_name_str,
+        "mr or ms": mr_or_ms,
     }
     return user_information
-
 
 def bid() -> int:
     your_bid = input("What is your bid?: $")
@@ -70,18 +69,13 @@ def bid() -> int:
 
 
 user = user_format()
-name = user[0]
-surname = user[1]
-user_last_word = name[-1]
-full_name_str = name + " " + surname
+name = user["name"]
+surname = user["surname"]
+user_last_word = name["last word"]
+full_name_str = name["full name"]
+sex = name["mr or ms"]
 
-if user_last_word in ["a"]:
-    wellcome_man = f"Wellcome Ms. {surname}"
-    print(wellcome_man)
-else:
-    wellcome_woman = f"Wellcome Mr. {surname}"
-    print(wellcome_woman)
-
+print(f"Wellcome {sex}. {surname}")
 
 bid_amount = bid()
 information = {}
