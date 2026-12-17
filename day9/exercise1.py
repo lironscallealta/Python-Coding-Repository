@@ -15,9 +15,8 @@ def format_name(f_name: str, l_name: str) -> str:
     name = [f_name, l_name]
     format = []
 
-    for i in name:  
-        formatting = i.title()
-       
+    for i in name:          
+        formatting = i.title()       
         format.append(formatting)     
         
     format_name = format[0]
