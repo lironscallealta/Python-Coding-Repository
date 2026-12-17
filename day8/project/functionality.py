@@ -29,7 +29,7 @@ def user_format() -> dict:
     return user_information
 
 
-def bid() -> int:
+def bid() -> int: 
     your_bid = input("What is your bid?: $")
     while not your_bid.isdigit():  # False (cambia True), #False
         your_bid = input("please write correctly\nWhat is your bid?: $")
@@ -38,7 +38,7 @@ def bid() -> int:
     return int(your_bid)
 
 
-def higgest_bid_def(bids: dict[str, int]) -> tuple[str,int] :
+def higgest_bid_def(bids: dict[str, int]) -> tuple[str,  int] :
     
     amount_higgest = 0
     name_higgest = ""
