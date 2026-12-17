@@ -30,8 +30,6 @@ print(art.logo)
 # TODO-4: Compare bids in dictionary
 
 
-
-
 should_continue = True
 
 while should_continue:
@@ -41,7 +39,6 @@ while should_continue:
     surname = user["surname"]
     full_name_str = user["full name"]
     sex = user["mr or ms"]
-    should_continue = False
     bid_amount = bid()
     information_bids = {}
     higgest_bid = {}
@@ -51,22 +48,19 @@ while should_continue:
 
     print(f"Wellcome {sex}. {surname}")
 
-    
-
     while not go_on in ["YES", "NO"]:
         go_on = input("Are there any other bidders? Type 'yes or 'no'.").strip().upper()
         if go_on == "NO":
             should_continue = False
-            
 
     amount_higgest = 0
     name_higgest = ""
-    
+
     for name in information_bids:
         amount = information_bids[name]
-        if  amount > amount_higgest:
+        if amount > amount_higgest:
             amount_higgest = amount
             name_higgest = name
 
-    if  should_continue == False:
+    if should_continue == False:
         print(f"The bid who wins is {name_higgest} with ${amount_higgest}")
