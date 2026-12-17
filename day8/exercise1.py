@@ -1,4 +1,3 @@
-
 student_scores = {
     'Harry': 88,
     'Ron': 78,
@@ -23,6 +22,7 @@ for names in student_scores:
         grade = "Acceptable"
     else:
         grade = "Fail"
+
     print(f"Student: {names}.\n          --Calification Quality: {grade}--")
 
     student_grades[names] = grade

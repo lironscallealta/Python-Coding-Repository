@@ -32,7 +32,7 @@ travel_log["France"][2] = "a"
 print(travel_log)
 
 
-example = {
+example : dict[str | int, int | list[int] | str] = {
     "a": 1,
     "b": 2,
     "c": 3,
