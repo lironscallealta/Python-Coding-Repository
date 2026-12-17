@@ -31,6 +31,7 @@ print(art.logo)
 
 
 should_continue = True
+information_bids = {}
 
 while should_continue:
 
@@ -40,11 +41,7 @@ while should_continue:
     full_name_str = user["full name"]
     sex = user["mr or ms"]
     bid_amount = bid()
-    information_bids = {}
-    higgest_bid = {}
-    go_on = ""
-    amount_higgest = 0
-    name_higgest = ""    
+    go_on = "" 
     information_bids[full_name_str] = bid_amount
 
     print(f"Wellcome {sex}. {surname}")
@@ -53,13 +50,13 @@ while should_continue:
         go_on = input("Are there any other bidders? Type 'yes or 'no'.").strip().upper()
         if go_on == "NO":
             should_continue = False
-
-    
+   
 
     bidders = higgest_bid_def(information_bids)
+    higgest_name = bidders[0]    
+    higgest_amount = bidders[1]
 
-    name_higgest = bidders[0]    
-    amount_higgest = bidders[1]
+    information_bids[higgest_name] = higgest_amount
     
     
     # for name in information_bids:
@@ -69,7 +66,7 @@ while should_continue:
     #         name_higgest = name
 
     if should_continue == False:
-        print(f"The bid who wins is {name_higgest} with ${amount_higgest}")
+        print(f"The bid who wins is {higgest_name} with ${higgest_amount}")
 
 
   
