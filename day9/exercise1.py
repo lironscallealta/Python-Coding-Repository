@@ -10,6 +10,28 @@ PAUSE 1:
 Create a function called format_name() that takes two inputs:
 f_name and l_name.
 
+"""
+def format_name(f_name: str, l_name: str) -> str:
+    name = [f_name, l_name]
+    format = []
+
+    for i in name:  
+        formatting = i.title()
+       
+        format.append(formatting)     
+        
+    format_name = format[0]
+    format_surname = format[1]
+
+    return format_name + " " + format_surname
+
+print(format_name(f_name="jola", l_name= "buenas"))
+
+
+
+
+
+"""
 PAUSE 2:
 Use the title() method to convert f_name and l_name to Title Case.
 
