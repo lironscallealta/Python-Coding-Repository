@@ -20,7 +20,7 @@ Functionality:
 """
 
 import art
-from functionality import bid, user_format
+from functionality import bid, user_format, higgest_bid_def
 
 print(art.logo)
 
@@ -43,7 +43,8 @@ while should_continue:
     information_bids = {}
     higgest_bid = {}
     go_on = ""
-
+    amount_higgest = 0
+    name_higgest = ""    
     information_bids[full_name_str] = bid_amount
 
     print(f"Wellcome {sex}. {surname}")
@@ -53,14 +54,22 @@ while should_continue:
         if go_on == "NO":
             should_continue = False
 
-    amount_higgest = 0
-    name_higgest = ""
+    
 
-    for name in information_bids:
-        amount = information_bids[name]
-        if amount > amount_higgest:
-            amount_higgest = amount
-            name_higgest = name
+    bidders = higgest_bid_def(information_bids)
+
+    name_higgest = bidders[0]    
+    amount_higgest = bidders[1]
+    
+    
+    # for name in information_bids:
+    #     amount = information_bids[name]
+    #     if amount > amount_higgest:
+    #         amount_higgest = amount
+    #         name_higgest = name
 
     if should_continue == False:
         print(f"The bid who wins is {name_higgest} with ${amount_higgest}")
+
+
+  

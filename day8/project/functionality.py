@@ -36,3 +36,16 @@ def bid() -> int:
 
     print(f"You bid ${your_bid}")
     return int(your_bid)
+
+
+def higgest_bid_def(bids: dict[str, int]) -> tuple[str,int] :
+    
+    amount_higgest = 0
+    name_higgest = ""
+
+    for name in bids:
+            amount = bids[name]
+            if amount > amount_higgest:
+                amount_higgest = amount
+                name_higgest = name
+    return (name_higgest, amount_higgest)
