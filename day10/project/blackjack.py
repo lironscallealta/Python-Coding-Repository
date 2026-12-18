@@ -3,6 +3,8 @@ from random import choice
 user_cards = []
 computer_cards = []
 is_game_over = False
+computer_score = -1
+user_score = -1
 
 
 def deal_card() -> int:
@@ -20,6 +22,23 @@ def calculate_score(cards: list) -> int:
         cards.append(1)
 
     return sum(cards)
+
+def compare(u_score, c_score):
+    if user_score == computer_score:
+            return "Draw 🙃"
+    elif c_score == 0:
+        return "Lose, opponent has Blackjack 😱"
+    elif u_score == 0:
+        return "Win with a Blackjack 😎"
+    elif u_score > 21:
+        return "You went over. You lose 😭"
+    elif c_score > 21:
+        return "Opponent went over. You win 😁"
+    elif u_score > c_score:
+        return "You win 😃"
+    else:
+        return "You lose 😤"
+     
 
  
 for _ in range(2):
@@ -40,3 +59,7 @@ while not is_game_over:
             user_cards.append(deal_card())
         else:
             is_game_over = True 
+
+while computer_score != 0 and computer_score < 17:
+    computer_cards.append(deal_card())
+    computer_score = calculate_score(computer_cards)
