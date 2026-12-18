@@ -70,6 +70,7 @@ playing = True
 while playing:
     play_game = input("Do you want to play y/n?: ").strip().lower()
     if play_game == "y":
+        print("\n" * 20)
         black_jack()
     else:
         playing = False
