@@ -49,7 +49,6 @@ while should_play:
     for card in range(amount_starting_cards):
         user.append(choice(cards))    
         computer.append(choice(cards))
-    
 
     user_result = sum(user)
     computer_result = sum(computer)
@@ -67,33 +66,47 @@ while should_play:
     if finished_as_started:
         print(f"You {win_or_lose}!", end= " ")
         print(f"Your cards: {user}, current score: {user_result}")
+        user.clear()
+        computer.clear()
+        continue
     else:
         print(f"Your cards: {user}, current score: {user_result}")
         print(f"Computer's first card: {computer[0]}")
         finished_as_started = False
+        
+    while True:
 
+        again = input("Type 'y' to get another card, type 'n' to pass: ").lower().strip()
 
-    again = input("Type 'y' to get another card, type 'n' to pass: ").lower().strip()
-
-    if again == "y":
-        new_card_user = choice(cards)
-        user.append(new_card_user)        
+        if again == "y":
+            new_card_user = choice(cards)
+            user.append(new_card_user)        
+      
+        elif again == "n":
+            if sum(computer) < 17:
+                computer.append(choice(cards))        
+                user_result = sum(user)
+        
         user_result = sum(user)
         computer_result = sum(computer)
-    elif again == "n":
-        if sum(computer) < 17:
-            computer.append(choice(cards))        
+
+        if sum(user) > black_jack_win or sum(computer) == black_jack_win:
+            win_or_lose = "Lose"
+            print(f"You {win_or_lose}!.", end= " ")
+            print(f"Computer cards: {user}, current score: {user_result}")
+            continue
+                
+        if again:
+            print(f"Your cards: {user}, current score: {user_result}")
+            print(f"Computer's first card: {computer[0]}")
+        else:            
+            if (black_jack_win - computer_result) < (black_jack_win - user_result):
+                win_or_lose = "Lose"
+                print(f"You {win_or_lose}!.", end= " ")
+            else:
+                win_or_lose = "Win"
+                print(f"You {win_or_lose}!.", end= " ")            
+            print(f"Your cards: {user}, current score: {user_result}")
+            print(f"Computer's final hand: {computer}, final score: {computer_result}")   
 
 
-    if sum(user) > black_jack_win or sum(computer) == black_jack_win:
-        print(f"You Lose!.", end= " ")
-        print(f"Computer cards: {user}, current score: {user_result}")
-            
-
-    print(f"Your cards: {user}, current score: {user_result}")
-    print(f"Computer's first card: {computer[0]}")
-
-    # if computer_result == black_jack_win:
-    #     print("computer wins")
-    # elif user_result == black_jack_win and not computer_result == black_jack_win:
-    #     print("You win")
