@@ -53,8 +53,9 @@ operation = {
     "/": divide,
 }
 
-playing = True
 
+
+playing = True
 while playing:
     number1 = input("What's the first number?: ")
 
