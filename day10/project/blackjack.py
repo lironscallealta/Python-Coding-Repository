@@ -30,8 +30,6 @@ user = []
 computer = []
 should_play = True
 black_jack_win = 21
-user_result = sum(user)
-computer_result = sum(computer)
 amount_starting_cards = 2
 
 while should_play:
@@ -47,14 +45,41 @@ while should_play:
         should_play = False
 
     for card in range(amount_starting_cards):
-        user.append(choice(cards))
+        user.append(choice(cards))    
         computer.append(choice(cards))
+    
+
+    user_result = sum(user)
+    computer_result = sum(computer)
+
+    if len(computer) == 2 and computer_result == black_jack_win:
+        print(f"You Lose!.", end= " ")
+        print(f"Computer cards: {user}, current score: {user_result}")
+        continue
+
+    elif len(user) == 2 and user_result == black_jack_win:
+        print(f"You wins!", end= " ")
+        print(f"Your cards: {user}, current score: {user_result}")
+        continue
+    
+    print(f"Your cards: {user}, current score: {user_result}")
+    print(f"Computer's first card: {computer[0]}")
+
+
+
+    again = input("Type 'y' to get another card, type 'n' to pass: ").lower().strip()
+
+    if again == "y":
+        new_card_user = choice(cards)
+        user.append(new_card_user)
+        computer.append(choice(cards))
+        user_result = sum(user)
+        computer_result = sum(computer)
 
     print(f"Your cards: {user}, current score: {user_result}")
     print(f"Computer's first card: {computer[0]}")
-    if sum(computer) == black_jack_win:
-        print("computer wins")
-    elif sum(user) == black_jack_win and not sum(computer) == black_jack_win:
-        print("You win")
 
-    print(computer, user)
+    if computer_result == black_jack_win:
+        print("computer wins")
+    elif user_result == black_jack_win and not computer_result == black_jack_win:
+        print("You win")
