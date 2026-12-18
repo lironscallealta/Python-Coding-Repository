@@ -1,4 +1,5 @@
 from random import choice
+from art import logo
 
 def deal_card() -> int:
     cards = [11, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10]
@@ -38,6 +39,7 @@ def black_jack():
     is_game_over = False
     computer_score = -1
     user_score = -1
+    print(logo)
 
     for _ in range(2):
         user_cards.append(deal_card())
