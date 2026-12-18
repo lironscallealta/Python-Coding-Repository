@@ -31,6 +31,8 @@ computer = []
 should_play = True
 black_jack_win = 21
 amount_starting_cards = 2
+win_or_lose = ""
+finished_as_started = False
 
 while should_play:
 
@@ -53,33 +55,45 @@ while should_play:
     computer_result = sum(computer)
 
     if len(computer) == 2 and computer_result == black_jack_win:
-        print(f"You Lose!.", end= " ")
-        print(f"Computer cards: {user}, current score: {user_result}")
-        continue
+        win_or_lose = "Lose"
+        finished_as_started = True
+        
 
     elif len(user) == 2 and user_result == black_jack_win:
-        print(f"You wins!", end= " ")
-        print(f"Your cards: {user}, current score: {user_result}")
-        continue
-    
-    print(f"Your cards: {user}, current score: {user_result}")
-    print(f"Computer's first card: {computer[0]}")
+        win_or_lose = "Wins"
+        finished_as_started = True        
+        
 
+    if finished_as_started:
+        print(f"You {win_or_lose}!", end= " ")
+        print(f"Your cards: {user}, current score: {user_result}")
+    else:
+        print(f"Your cards: {user}, current score: {user_result}")
+        print(f"Computer's first card: {computer[0]}")
+        finished_as_started = False
 
 
     again = input("Type 'y' to get another card, type 'n' to pass: ").lower().strip()
 
     if again == "y":
         new_card_user = choice(cards)
-        user.append(new_card_user)
-        computer.append(choice(cards))
+        user.append(new_card_user)        
         user_result = sum(user)
         computer_result = sum(computer)
+    elif again == "n":
+        if sum(computer) < 17:
+            computer.append(choice(cards))        
+
+
+    if sum(user) > black_jack_win or sum(computer) == black_jack_win:
+        print(f"You Lose!.", end= " ")
+        print(f"Computer cards: {user}, current score: {user_result}")
+            
 
     print(f"Your cards: {user}, current score: {user_result}")
     print(f"Computer's first card: {computer[0]}")
 
-    if computer_result == black_jack_win:
-        print("computer wins")
-    elif user_result == black_jack_win and not computer_result == black_jack_win:
-        print("You win")
+    # if computer_result == black_jack_win:
+    #     print("computer wins")
+    # elif user_result == black_jack_win and not computer_result == black_jack_win:
+    #     print("You win")
