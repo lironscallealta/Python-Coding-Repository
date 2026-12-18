@@ -69,10 +69,10 @@ while playing:
         for symbol in operation:
             acumulator += 1
             print(f"{acumulator}- {symbol}")
-        choose_operation = input()
+        operation_symbol = input()
 
-        while choose_operation not in operation:
-            choose_operation = input(
+        while operation_symbol not in operation:
+            operation_symbol = input(
                 f"Choose one of these operations: {list(operation.keys())}: "
             )
 
@@ -83,8 +83,8 @@ while playing:
 
         number2 = float(number2)
 
-        result = operation[choose_operation](number1, number2)
-        print(f"{number1} {choose_operation} {number2} = {result}")
+        result = operation[operation_symbol](number1, number2)
+        print(f"{number1} {operation_symbol} {number2} = {result}")
 
         continue_or_not = input(
             "Type 'y' to continue with the result, "
