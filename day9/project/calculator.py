@@ -64,30 +64,50 @@ summar = add
 restar = subtract
 multiplicar = multiply
 dividir = divide
+playing = True
+again = False
 
-while True:
+while playing:
 
     operation = {"+": add, "-": subtract, "*": multiply, "/": divide}
     number1 = input("What's the first number?: ")
     number2 = input("Choose second number: ")
-    while  not number1.isdigit() or not number2.isdigit():
+    while not number1.isdigit():
         number1 = input("Choose first number: ")
-        number2 = input("What's the first number?: ")
+
+    while not number2.isdigit():
+        number2 = input("What's the next number?: ")
 
     number1 = float(number1)
     number2 = float(number2)
 
-    choose_operation = input("write operation: ")
-    while choose_operation not in operation:
-        choose_operation = input(f"write among this operations: {operation.keys()}:\n")
+    while True:
 
-    result = operation[choose_operation](number1, number2)
-    print(f"{number1} {choose_operation} {number2} = {result}")
+        choose_operation = input("write operation: ")
+        while choose_operation not in operation:
+            choose_operation = input(
+                f"write among this operations: {operation.keys()}:\n"
+            )
 
-    continue_or_not = input("Type 'y' to continue calculating with 5.0, or type 'n' to start a new calculation: ").upper()
-    if continue_or_not != "Y":
-        break
-    
-        
+        result = operation[choose_operation](number1, number2)
+        if again:
+            new_result = operation[choose_operation](result, number2)
+            print(f"{result} {choose_operation} {number2} = {new_result}")
+        else:
+            print(f"{number1} {choose_operation} {number2} = {result}")
+
+        continue_or_not = input(
+            f"Type 'y' to continue calculating with {result}, or type 'n' to start a new calculation: "
+        ).upper()
+        if continue_or_not != "Y":
+            playing = False
+            break
+
+        number2 = input("What's the next number?: ")
+        while not number2.isdigit():
+            number2 = input("What's the next number?: ")
+        number2 = float(number2)
+        again = True
+
 
 print("Good bye")
