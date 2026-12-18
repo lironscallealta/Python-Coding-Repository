@@ -68,18 +68,26 @@ dividir = divide
 while True:
 
     operation = {"+": add, "-": subtract, "*": multiply, "/": divide}
-    number1 = int(input("Choose first number: "))
-    number2 = int(input("Choose second number: "))
+    number1 = input("What's the first number?: ")
+    number2 = input("Choose second number: ")
+    while  not number1.isdigit() or not number2.isdigit():
+        number1 = input("Choose first number: ")
+        number2 = input("What's the first number?: ")
+
+    number1 = float(number1)
+    number2 = float(number2)
 
     choose_operation = input("write operation: ")
     while choose_operation not in operation:
         choose_operation = input(f"write among this operations: {operation.keys()}:\n")
 
     result = operation[choose_operation](number1, number2)
-    print(result)
+    print(f"{number1} {choose_operation} {number2} = {result}")
 
-    continue_or_not = input("Do you want to continue").upper()
-    if continue_or_not != "YES":
+    continue_or_not = input("Type 'y' to continue calculating with 5.0, or type 'n' to start a new calculation: ").upper()
+    if continue_or_not != "Y":
         break
+    
+        
 
 print("Good bye")
