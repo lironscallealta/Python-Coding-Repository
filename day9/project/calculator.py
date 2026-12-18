@@ -64,8 +64,8 @@ while playing:
     number1 = float(number1)
 
     while True:
-        print("Choose an operation: ")
         acumulator = 0
+        print("Choose an operation: ")        
         for symbol in operation:
             acumulator += 1
             print(f"{acumulator}- {symbol}")
