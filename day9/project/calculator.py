@@ -64,7 +64,12 @@ while playing:
     number1 = float(number1)
 
     while True:
-        choose_operation = input("Choose an operation (+, -, *, /): ")
+        print("Choose an operation: ")
+        acumulator = 0
+        for symbol in operation:
+            acumulator += 1
+            print(f"{acumulator}- {symbol}")
+        choose_operation = input()
 
         while choose_operation not in operation:
             choose_operation = input(
