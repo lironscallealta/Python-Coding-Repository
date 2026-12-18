@@ -1,7 +1,5 @@
 from random import choice
 
-
-
 def deal_card() -> int:
     cards = [11, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10]
     return choice(cards)
@@ -68,4 +66,10 @@ def black_jack():
     print(f"computer final hand: {user_cards}, final score: {computer_score}")
     print(compare(user_score, computer_score))
 
-black_jack()
+playing = True
+while playing:
+    play_game = input("Do you want to play y/n?: ").strip().lower()
+    if play_game == "y":
+        black_jack()
+    else:
+        playing = False
