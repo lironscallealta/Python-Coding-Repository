@@ -21,7 +21,7 @@ cards = [11, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10]
 """
 
 from art import logo
-from random import choice 
+from random import choice
 
 print(logo)
 
@@ -33,9 +33,28 @@ while should_play:
     amount_starting_cards = 2
     user = []
     computer = []
-    start = input("Do you want to play a game of Blackjack?\nChoose anything to continue or 'n': ").lower().strip()
+    user_result = sum(user)
+    computer_result = sum(computer)
+    black_jack_win = 21
+    start = (
+        input(
+            "Do you want to play a game of Blackjack?\nChoose anything to continue or 'n': "
+        )
+        .lower()
+        .strip()
+    )
     if start == "N":
         should_play = False
 
     for card in range(amount_starting_cards):
-        
+        user.append(choice(cards))
+        computer.append(choice(cards))
+    print(f"Your cards: {user}, current score: {user_result}")
+    print(f"Computer's first card: {computer[0]}")
+    if sum(computer) == black_jack_win:
+        print("computer wins")
+    elif sum(user) == black_jack_win and not sum(computer) == black_jack_win:
+        print("You win")
+    
+
+    print(computer, user)
