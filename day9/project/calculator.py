@@ -66,15 +66,14 @@ multiplicar = multiply
 dividir = divide
 
 while True:
-    operations = ["+", "-", "*", "/"]
-    operation = {"+": add, "-": subtract, "*": multiply, "/": divide}
 
+    operation = {"+": add, "-": subtract, "*": multiply, "/": divide}
     number1 = int(input("Choose first number: "))
     number2 = int(input("Choose second number: "))
 
     choose_operation = input("write operation: ")
-    while choose_operation not in operations:
-        choose_operation = input(f"write among this operations: {operations}:\n")
+    while choose_operation not in operation:
+        choose_operation = input(f"write among this operations: {operation.keys()}:\n")
 
     result = operation[choose_operation](number1, number2)
     print(result)
