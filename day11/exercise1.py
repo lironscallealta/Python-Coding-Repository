@@ -1,3 +1,23 @@
+"""
+Prime Number Checker
+
+A prime number is an integer greater than 1 that is divisible only by 1
+and itself.
+
+Write a function called is_prime() that takes a number and returns True
+if it is prime, or False otherwise.
+
+Examples:
+- 7 is prime because it is divisible only by 1 and 7.
+- 4 is not prime because it is also divisible by 2.
+- 2 is prime.
+- 1 is not prime.
+
+Example inputs and expected results:
+- is_prime(73) -> True
+- is_prime(75) -> False
+"""
+
 def is_prime(num):
     if num != 1:
         if num % num == 0 and num % 1 == 0:
