@@ -24,3 +24,7 @@ if level_selection == "hard":
     lives = 5
 if level_selection == "easy":
     lives = 10
+
+guess = input("Make a guess: ")
+while not guess.isdigit():
+    guess = input("Please write a number\nMake a guess: ")
