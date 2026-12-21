@@ -1,5 +1,5 @@
 import art
-from messages import choose_number, dificulty, levels, msjs, rules, wellcome
+from messages import choose_number, msjs
 from random import randint
 from time import sleep
 from functionality import give_a_clue, wellcoming, how_many_lives, must_be_a_number, do_you_guess_or_not
