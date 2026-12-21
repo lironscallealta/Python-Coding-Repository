@@ -1,52 +1,49 @@
 import art
-from messages import choose_number, dificulty, levels, msjs, rules , wellcome
+from messages import choose_number, dificulty, levels, msjs, rules, wellcome
 from random import randint
+from time import sleep
+from functionality import how_many_lives, must_be_a_number, do_you_guess_or_not
 
-again = True
-lives = -1
-msj_attemps = f"You have {lives} attempts remaining to guess the number."
-win = False
-guess_number = -1
 
-def did_you_guessed_or_not(number: int) -> bool:
+def guess_the_game():
+
+    # Some variables
+    lives = -1
+    win = False
+    guess_number = -1
     number_to_guess = randint(1, 100)
-    if number == number_to_guess:
-        return True
-    else:
-        return False
 
-def how_many_lives() -> int:
-    level = ["easy", "hard"]
-    level_selection = input(f"{msjs[dificulty]}:\n")
-    while level_selection not in level:
-        level_selection = input(f"{msjs[dificulty]}:\n").lower().strip()
-    if level_selection == "hard":
-        return 5
-    else:
-        return 10
+    # messages
+    # logo game
+    print(f"{art.game_name}")
+    # msj wellcome
+    print(f"{msjs[wellcome]}")
+    # msj with rules
+    print(f"{msjs[rules]}")
 
-def must_be_a_number(anything: int | str) -> int:
-    try:
-        return int(anything)
-    except ValueError:
-        print("Something wrong")
-        anything = input("Please write a number\nMake a guess: ")
-        return must_be_a_number(anything)
+    while not win or lives == 0:
+        print(f"{msjs[choose_number]}")
+        lives = how_many_lives()
+        print(f"You have {lives} attempts remaining to guess the number.")
 
+        while True:
+            check_number = input(f"{msjs[choose_number]}: ")
+            guess_number = must_be_a_number(check_number)
+            do_you_guess_or_not(guess_number)
+            if guess_number == number_to_guess:
+                win = True
+                break
+            elif guess_number > number_to_guess:
+                print("Too hight")
+            else:
+                print("Too low")
 
-# messages
-# logo game
-print(f"{art.game_name}")
-# msj wellcome
-print(f"{msjs[wellcome]}")
-# msj with rules
-print(f"{msjs[rules]}")
+            lives -= 1
+            print(f"Your lives: {lives}")
 
-while not win:
-    print(f"{msjs[choose_number]}")    
-    lives = how_many_lives()
-    guess_number = input("Make a guess: ")
-    must_be_a_number(guess_number)
-  
+    # Finishing
+    print("You win!")
+    sleep(3)
+    print(art.winner)
 
-
+guess_the_game()
