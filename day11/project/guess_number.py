@@ -1,70 +1,52 @@
 import art
-import messages as ms
+from messages import choose_number, dificulty, levels, msjs, rules , wellcome
 from random import randint
 
-level = ["easy", "hard"]
 again = True
-lives = 0
+lives = -1
 msj_attemps = f"You have {lives} attempts remaining to guess the number."
 win = False
-guess = -1
+guess_number = -1
 
-
-def guessing(number: int) -> bool:
+def did_you_guessed_or_not(number: int) -> bool:
     number_to_guess = randint(1, 100)
     if number == number_to_guess:
         return True
     else:
         return False
 
+def how_many_lives() -> int:
+    level = ["easy", "hard"]
+    level_selection = input(f"{msjs[dificulty]}:\n")
+    while level_selection not in level:
+        level_selection = input(f"{msjs[dificulty]}:\n").lower().strip()
+    if level_selection == "hard":
+        return 5
+    else:
+        return 10
 
-# messages
-# logo game
-print(f"{art.game_name}")
-# msj wellcome
-print(f"{ms.msjs[ms.wellcome]}")
-# msj with rules
-print(f"{ms.msjs[ms.rules]}")
-
-def is_number(anything: int|str) -> int:
+def must_be_a_number(anything: int | str) -> int:
     try:
         return int(anything)
     except ValueError:
         print("Something wrong")
         anything = input("Please write a number\nMake a guess: ")
-        return is_number(anything)
-
-    
+        return must_be_a_number(anything)
 
 
-
-# level options
-level_selection = input(f"{ms.msjs[ms.dificulty]}:\n")
-while level_selection not in level:
-    level_selection = input(f"{ms.msjs[ms.dificulty]}:\n").lower().strip()
-
-if level_selection == "hard":
-    lives = 5
-if level_selection == "easy":
-    lives = 10
+# messages
+# logo game
+print(f"{art.game_name}")
+# msj wellcome
+print(f"{msjs[wellcome]}")
+# msj with rules
+print(f"{msjs[rules]}")
 
 while not win:
-    print(f"{ms.msjs[ms.choose_number]}")
-    guess = input("Make a guess: ")
-    is_number(guess)
-    print("OFFF")
-
+    print(f"{msjs[choose_number]}")    
+    lives = how_many_lives()
+    guess_number = input("Make a guess: ")
+    must_be_a_number(guess_number)
   
-
-
-    
-    
-#   while not guess.isdigit():
-#         print(f"{ms.msjs[ms.choose_number]}")
-#         guess = input(f"Make a guess: ")
-
-#     guess = int(guess)
-#     guessing(guess)
-            
 
 
