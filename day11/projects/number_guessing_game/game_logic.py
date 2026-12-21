@@ -53,7 +53,7 @@ def show_guess_hint(player_guess: int, target_number: int) -> None:
     distance = abs(target_number - player_guess)
     if distance == 0:
         return  # get out
-    
+     
     if distance < 3:
         print("You're almost there! ", end="Number is ")
     elif distance < 6:
