@@ -29,17 +29,16 @@ def guess_the_game():
         while True:
             check_number = input(f"{msjs[choose_number]}: ")
             guess_number = must_be_a_number(check_number)
-            do_you_guess_or_not(your_number_selection= guess_number,number_to_guess_= number_to_guess)
-            if guess_number == number_to_guess:
-                win = True
-                break
-            elif guess_number > number_to_guess:
+            win = do_you_guess_or_not(your_number_selection= guess_number,number_to_guess_= number_to_guess)
+         
+            if guess_number > number_to_guess:
                 print("Too hight")
             else:
                 print("Too low")
-
-            lives -= 1
-            print(f"Your lives: {lives}")
+                
+            if not win:
+                lives -= 1
+                print(f"Your lives: {lives}")
 
     # Finishing
     print("You win!")
