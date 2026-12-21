@@ -1,5 +1,5 @@
-from messages import msjs, dificulty
-
+from messages import msjs, dificulty, wellcome, rules, choose_number
+import art
 def do_you_guess_or_not(your_number_selection: int, number_to_guess_: int) -> bool:
     
     if your_number_selection == number_to_guess_:
@@ -24,3 +24,9 @@ def must_be_a_number(anything: int | str) -> int:
         print("Something wrong")
         anything = input("Please write a number\nMake a guess: ")
         return must_be_a_number(anything)
+
+def wellcoming() -> None:
+    print(f"{art.game_name}")  
+    print(f"{msjs[wellcome]}")   
+    print(f"{msjs[rules]}")   
+    print(f"{msjs[choose_number]}")
