@@ -1,9 +1,8 @@
-from guess_number import number_to_guess
 from messages import msjs, dificulty
 
-def do_you_guess_or_not(number: int) -> bool:
-    global number_to_guess
-    if number == number_to_guess:
+def do_you_guess_or_not(your_number_selection: int, number_to_guess_: int) -> bool:
+    
+    if number == number_to_guess_:
         return True
     else:
         return False

@@ -4,6 +4,7 @@ from random import randint
 from time import sleep
 from functionality import how_many_lives, must_be_a_number, do_you_guess_or_not
 
+number_to_guess = randint(1, 100)
 
 def guess_the_game():
 
@@ -11,7 +12,7 @@ def guess_the_game():
     lives = -1
     win = False
     guess_number = -1
-    number_to_guess = randint(1, 100)
+    
 
     # messages
     # logo game
@@ -29,7 +30,7 @@ def guess_the_game():
         while True:
             check_number = input(f"{msjs[choose_number]}: ")
             guess_number = must_be_a_number(check_number)
-            do_you_guess_or_not(guess_number)
+            do_you_guess_or_not(your_number_selection= guess_number,number_to_guess_= number_to_guess)
             if guess_number == number_to_guess:
                 win = True
                 break
