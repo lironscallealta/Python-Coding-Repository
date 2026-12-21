@@ -3,6 +3,8 @@ import messages as ms
 
 level = ["easy", "hard"]
 again = True
+lives = 0
+msj_attemps = f"You have {lives} attempts remaining to guess the number."
 
 # messages
 # logo game
@@ -18,3 +20,7 @@ level_selection = input(f"{ms.msj[ms.dificulty]}:\n")
 while level_selection not in level:
     level_selection = input(f"{ms.msj[ms.dificulty]}:\n").lower().strip()
 
+if level_selection == "hard":
+    lives = 5
+if level_selection == "easy":
+    lives = 10
