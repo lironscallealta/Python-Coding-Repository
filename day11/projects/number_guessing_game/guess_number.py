@@ -1,30 +1,43 @@
 import art
-from messages import choose_number, msjs
+from messages import GUESS_PROMPT, MESSAGES
 from random import randint
 from time import sleep
-from functionality import give_a_clue, wellcoming, how_many_lives, must_be_a_number, do_you_guess_or_not
-HARD_LIVES = 5
-EASY_LIVES = 10
 
-def guess_the_game():
+from game_logic import (
+    get_valid_number,
+    is_correct_guess,
+    set_difficulty,
+    show_guess_hint,
+    show_welcome_message,
+)
 
-    win = False
-    number_to_guess = randint(1, 100)
-    wellcoming()
-    lives = how_many_lives()
-    print(f"You have {lives} attempts remaining to guess the number.")
 
-    while not win or lives == 0:
-        check_number = input(f"{msjs[choose_number]}: ")
-        guess_number = must_be_a_number(check_number)
-        win = do_you_guess_or_not(your_number_selection= guess_number,number_to_guess_= number_to_guess)
-        give_a_clue(guess_number, number_to_guess)        
-        if not win:
-            lives -= 1
-            print(f"Your lives: {lives}")
-      
+def play_guessing_game() -> None:
+    """Run one round of the number guessing game."""
+
+    has_won = False
+    secret_number = randint(1, 100)
+
+    show_welcome_message()
+    remaining_attempts = set_difficulty()
+    print(f"You have {remaining_attempts} attempts remaining to guess the number.")
+
+    while not has_won or remaining_attempts == 0:
+        guess_input = input(f"{MESSAGES[GUESS_PROMPT]}: ")
+        player_guess = get_valid_number(guess_input)
+        has_won = is_correct_guess(
+            player_guess=player_guess,
+            secret_number=secret_number,
+        )
+        show_guess_hint(player_guess, secret_number)
+
+        if not has_won:
+            remaining_attempts -= 1
+            print(f"Your remaining attempts: {remaining_attempts}")
+
     print("You win!")
     sleep(3)
-    print(art.winner)
+    print(art.WINNER_ART)
 
-guess_the_game()
+
+play_guessing_game()

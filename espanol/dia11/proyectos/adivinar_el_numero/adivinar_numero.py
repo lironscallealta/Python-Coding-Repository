@@ -1,28 +1,29 @@
 import arte as art
-from mensajes import choose_number, msjs
+from mensajes import GUESS_PROMPT, MESSAGES
 from random import randint
 from time import sleep
-from funcionalidad import give_a_clue, wellcoming, how_many_lives, must_be_a_number, do_you_guess_or_not
+from logica_juego import show_guess_hint, show_welcome_message, set_difficulty, get_valid_number, is_correct_guess
 
-def guess_the_game():
+def play_guessing_game():
+    """Ejecuta una partida del juego de adivinar el número."""
 
-    win = False
-    number_to_guess = randint(1, 100)
-    wellcoming()
-    lives = how_many_lives()
-    print(f"Te quedan {lives} intentos para adivinar el número.")
+    has_won = False
+    secret_number = randint(1, 100)
+    show_welcome_message()
+    remaining_attempts = set_difficulty()
+    print(f"Te quedan {remaining_attempts} intentos para adivinar el número.")
 
-    while not win or lives == 0:
-        check_number = input(f"{msjs[choose_number]}: ")
-        guess_number = must_be_a_number(check_number)
-        win = do_you_guess_or_not(your_number_selection= guess_number,number_to_guess_= number_to_guess)
-        give_a_clue(guess_number, number_to_guess)        
-        if not win:
-            lives -= 1
-            print(f"Intentos restantes: {lives}")
+    while not has_won or remaining_attempts == 0:
+        guess_input = input(f"{MESSAGES[GUESS_PROMPT]}: ")
+        player_guess = get_valid_number(guess_input)
+        has_won = is_correct_guess(player_guess= player_guess,secret_number= secret_number)
+        show_guess_hint(player_guess, secret_number)        
+        if not has_won:
+            remaining_attempts -= 1
+            print(f"Intentos restantes: {remaining_attempts}")
       
     print("¡Ganaste!")
     sleep(3)
-    print(art.winner)
+    print(art.WINNER_ART)
 
-guess_the_game()
+play_guessing_game()

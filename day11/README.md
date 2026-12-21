@@ -5,4 +5,4 @@
 - exercise2.py is currently empty.
 
 ## Project
-- [Number guessing game](projects/number_guessing_game/guess_number.py), with its messages, helper functions, and art in the same folder.
+- [Number guessing game](projects/number_guessing_game/guess_number.py), with its logic in game_logic.py, messages in messages.py, and ASCII art in art.py.
