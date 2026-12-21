@@ -1,10 +1,14 @@
 import art
 import messages as ms
+from random import randint
 
 level = ["easy", "hard"]
 again = True
 lives = 0
 msj_attemps = f"You have {lives} attempts remaining to guess the number."
+number_to_guess = randint(1, 100)
+guess = -1
+
 
 # messages
 # logo game
@@ -25,6 +29,7 @@ if level_selection == "hard":
 if level_selection == "easy":
     lives = 10
 
-guess = input("Make a guess: ")
-while not guess.isdigit():
-    guess = input("Please write a number\nMake a guess: ")
+while guess != number_to_guess:
+    guess = input("Make a guess: ")
+    while not guess.isdigit():
+        guess = input("Please write a number\nMake a guess: ")
