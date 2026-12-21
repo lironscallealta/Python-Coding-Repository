@@ -2,7 +2,7 @@ from messages import msjs, dificulty
 
 def do_you_guess_or_not(your_number_selection: int, number_to_guess_: int) -> bool:
     
-    if number == number_to_guess_:
+    if your_number_selection == number_to_guess_:
         return True
     else:
         return False

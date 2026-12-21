@@ -11,8 +11,7 @@ def guess_the_game():
     # Some variables
     lives = -1
     win = False
-    guess_number = -1
-    
+    guess_number = -1    
 
     # messages
     # logo game
