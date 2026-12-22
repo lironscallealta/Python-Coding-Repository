@@ -16,4 +16,4 @@ def format_account(account) -> str:
     name = account["name"]
     description = account["description"]
     country = account["country"]
-    return f"Compare A: {name} {description}, from {country})."
+    return f"Compare A: {name} {description}, from {country}"

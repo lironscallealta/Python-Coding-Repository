@@ -16,7 +16,7 @@ def game() -> None:
 
     print(f"Compare A: {format_account(account_a)} ")
     print(art.vs)
-    print(f"Compare B: {format_account(account_b)}")
+    print(f"Against B: {format_account(account_b)}")
 
     is_correct = is_choice_correct(
         account_a["follower_count"],
@@ -33,10 +33,10 @@ def game() -> None:
         account_b = choice(data)
         while account_b == account_a:
             account_b = choice(data)
-            
+
         print(f"Compare A: {format_account(account_a)} ")
         print(art.vs)
-        print(f"Compare B: {format_account(account_b)}")
+        print(f"Against B: {format_account(account_b)}")
 
         is_correct = is_choice_correct(
             account_a["follower_count"],
