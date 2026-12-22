@@ -1,5 +1,6 @@
 from messages import MESSAGES, DIFFICULTY, WELCOME, RULES, GUESS_PROMPT
 import art
+from time import sleep
 
 EASY_ATTEMPTS = 10
 HARD_ATTEMPTS = 5
@@ -55,11 +56,11 @@ def show_guess_hint(player_guess: int, target_number: int) -> None:
         return  # get out
      
     if distance < 3:
-        print("You're almost there! ", end="The Number is ")
+        print("OMG! You're almost there! ", end="The Number is ")
     elif distance < 6:
-        print("You're getting much closer! ", end="The Number is ")
+        print("You're getting closer! ", end="The Number is ")
     elif distance < 11:
-        print("You're getting close. ", end="The number is ")
+        print("You're getting close, but still far. ", end="The number is ")
     else:
         print("Number is ", end="")
 
@@ -67,4 +68,6 @@ def show_guess_hint(player_guess: int, target_number: int) -> None:
         print("lower")
     else:
         print("higher")
+
+    sleep(1)
 

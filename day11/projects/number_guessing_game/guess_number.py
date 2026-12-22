@@ -12,17 +12,19 @@ from game_logic import (
 )
 
 
+
 def play_guessing_game() -> None:
     """Run one round of the number guessing game."""
-
+    
     has_won = False
+
     secret_number = randint(1, 100)
 
     show_welcome_message()
     remaining_attempts = set_difficulty()
     print(f"You have {remaining_attempts} attempts remaining to guess the number.")
 
-    while not has_won or remaining_attempts == 0:
+    while not has_won and remaining_attempts != 0:
         guess_input = input(f"{MESSAGES[GUESS_PROMPT]}: ")
         player_guess = get_valid_number(guess_input)
         has_won = is_correct_guess(
@@ -35,9 +37,12 @@ def play_guessing_game() -> None:
             remaining_attempts -= 1
             print(f"Your remaining attempts: {remaining_attempts}")
 
-    print("You win!")
-    sleep(3)
-    print(art.WINNER_ART)
+    if remaining_attempts == 0:
+        print("You lose!")
+    else:
+        print("You win!")
+        sleep(1)
+        print(art.WINNER_ART)
 
 
 play_guessing_game()
