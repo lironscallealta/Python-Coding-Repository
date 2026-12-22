@@ -61,7 +61,7 @@ def show_guess_hint(player_guess: int, target_number: int) -> None:
     elif distance < 11:
         print("You're getting close. ", end="the number is ")
     else:
-        print("Number is too ", end="")
+        print("Number is ", end="")
 
     if player_guess > target_number:
         print("lower")
