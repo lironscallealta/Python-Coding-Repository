@@ -1,20 +1,7 @@
 from random import choice
-
 import art
 from game_data import data
-
-
-def is_choice_correct(followers_a: int, followers_b: int) -> bool:
-    """Ask the player to choose the account with more followers."""
-    player_choice = input("Who has more followers? Type 'A' or 'B':\n").strip().upper()
-
-    while player_choice not in ["A", "B"]:
-        player_choice = input("Please choose 'A' or 'B':\n").strip().upper()
-
-    if player_choice == "A":
-        return followers_a > followers_b
-
-    return followers_b > followers_a
+from rules import format_account, is_choice_correct
 
 
 def game() -> None:
@@ -23,18 +10,12 @@ def game() -> None:
     print(art.logo)
 
     account_a = choice(data)
-    print(
-        f"Compare A: {account_a['name']} "
-        f"({account_a['description']}, from {account_a['country']})."
-    )
+    print(f"Compare A: {format_account(account_a)} ")
 
     print(art.vs)
 
     account_b = choice(data)
-    print(
-        f"Compare B: {account_b['name']} "
-        f"({account_b['description']}, from {account_b['country']})."
-    )
+    print(f"Compare B: {format_account(account_b)}")
 
     is_correct = is_choice_correct(
         account_a["follower_count"],
@@ -48,18 +29,12 @@ def game() -> None:
         print(f"Your score: {score}")
 
         account_a = account_b
-        print(
-            f"Compare A: {account_a['name']} "
-            f"({account_a['description']}, from {account_a['country']})."
-        )
+        print(f"Compare A: {format_account(account_a)} ")
 
         print(art.vs)
 
         account_b = choice(data)
-        print(
-            f"Compare B: {account_b['name']} "
-            f"({account_b['description']}, from {account_b['country']})."
-        )
+        print(f"Compare B: {format_account(account_b)}")
 
         is_correct = is_choice_correct(
             account_a["follower_count"],
