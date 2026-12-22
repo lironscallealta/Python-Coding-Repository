@@ -1,23 +1,3 @@
-#     __  ___       __
-#    / / / (_)___ _/ /_  ___  _____
-#   / /_/ / / __ '/ __ \/ _ \/ ___/
-#  / __  / / /_/ / / / /  __/ /
-# /_/ ///_/\__, /_/ /_/\___/_/
-#    / /  /____/_      _____  _____
-#   / /   / __ \ | /| / / _ \/ ___/
-#  / /___/ /_/ / |/ |/ /  __/ /
-# /_____/\____/|__/|__/\___/_/
-# You're right! Current score: 1.
-# Compare A: 9GAG, a Social media platform, from China.
-
-#  _    __
-# | |  / /____
-# | | / / ___/
-# | |/ (__  )
-# |___/____(_)
-# Against B: Kylie Jenner, a Reality TV personality and businesswoman and Self-Made Billionaire, from United States.
-# Who has more followers? Type 'A' or 'B':
-
 from game_data import data
 from random import choice
 import art
@@ -34,38 +14,53 @@ def keep_going(a: int, b: int) -> bool:
             return True
         else:
             return False
-    else:  
+    else:
         if b > a:
             return True
         else:
             return False
 
-print(art.logo)
+def game():
+    print(art.logo)
 
-option_a = choice(data)
-print(f"Compare A: {option_a["name"]}, a {option_a["description"]}, from {option_a["country"]}.")
-
-print(art.vs)
-
-option_b = choice(data)
-print(f"Compare B: {option_b["name"]}, a {option_b["description"]}, from {option_b["country"]}.")
-go_playin = keep_going(option_a["follower_count"], option_b["follower_count"])
+    option_a = choice(data)
+    # print(option_a["follower_count"]) ## for debugging use it
+    print(
+        f"Compare A: {option_a["name"]}, a {option_a["description"]}, from {option_a["country"]}."
+    )
 
 
-while go_playin:
-
-
-    option_a = option_b
-    print(f"Compare A: {option_a["name"]}, a {option_a["description"]}, from {option_a["country"]}.")
-    followers_a = option_a["follower_count"]
     print(art.vs)
 
     option_b = choice(data)
-    print(f"Compare B: {option_b["name"]}, a {option_b["description"]}, from {option_b["country"]}.")
-    follwers_b = option_b["follower_count"]
-   
+    # print(option_b["follower_count"]) ## for debugging use it
+    print(
+        f"Compare B: {option_b["name"]}, a {option_b["description"]}, from {option_b["country"]}."
+    )
     go_playin = keep_going(option_a["follower_count"], option_b["follower_count"])
+    print("\n" * 20)
 
 
-print("Game over")
-   
+    while go_playin:
+
+        option_a = option_b
+        print(
+            f"Compare A: {option_a["name"]}, a {option_a["description"]}, from {option_a["country"]}."
+        )
+        followers_a = option_a["follower_count"]
+        # print(option_a["follower_count"]) ## for debugging use it
+        print(art.vs)
+
+        option_b = choice(data)
+        print(
+            f"Compare B: {option_b["name"]}, a {option_b["description"]}, from {option_b["country"]}."
+        )
+        follwers_b = option_b["follower_count"]
+        # print(option_b["follower_count"]) ## for debugging use it
+
+        go_playin = keep_going(option_a["follower_count"], option_b["follower_count"])
+        print("\n" * 20)
+
+    print("Game over")
+
+game()
