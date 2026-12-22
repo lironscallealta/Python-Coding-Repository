@@ -22,26 +22,30 @@ from game_data import data
 from random import choice
 
 
-# ganador b pasa a ser a
-option_a = choice(data)["name"]
-print("a - ",option_a)
-input()
-option_b = choice(data)["name"]
-print("b - ", option_b)
-input()
-# followers_a = option_a["follower_count"]
-# followers_b = option_b["follower_count"]
-while True:
-    option_a = option_b
-    print("a - ", option_a)
-    input()
-    option_b = choice(data)["name"]
-    print("b -", option_b)
-    input()
-
-
 def keep_going(a: int, b: int) -> bool:
     if a > b:
         return True
     else:
         return False
+
+
+# ganador b pasa a ser a
+option_a = choice(data)
+print(option_a)
+option_b = choice(data)
+print(option_b)
+
+# followers_a = option_a["follower_count"]
+# followers_b = option_b["follower_count"]
+while True:
+    option_a = option_b
+    print(option_a)
+    
+    option_b = choice(data)
+    print(option_b)
+
+    keep_going()
+    
+
+
+
