@@ -20,6 +20,7 @@
 
 from game_data import data
 from random import choice
+import art
 
 
 def keep_going(a: int, b: int) -> bool:
@@ -33,33 +34,38 @@ def keep_going(a: int, b: int) -> bool:
             return True
         else:
             return False
-    else: #B
+    else:  
         if b > a:
             return True
         else:
-            return False     
+            return False
+
+print(art.logo)
+
+option_a = choice(data)
+print(f"Compare A: {option_a["name"]}, a {option_a["description"]}, from {option_a["country"]}.")
+
+print(art.vs)
+
+option_b = choice(data)
+print(f"Compare B: {option_b["name"]}, a {option_b["description"]}, from {option_b["country"]}.")
+go_playin = keep_going(option_a["follower_count"], option_b["follower_count"])
 
 
-while True:
+while go_playin:
 
-    # ganador b pasa a ser a
-    option_a = choice(data)
-    print(option_a)
-    option_b = choice(data)
-    print(option_b)
-
-    go_playin = keep_going(option_a["follower_count"], option_b["follower_count"])
-    print(go_playin)
-
-
-    # followers_a = option_a["follower_count"]
-    # followers_b = option_b["follower_count"]
-while True:
-
-    # something = choosen(option_a, option_b)
 
     option_a = option_b
-    print(option_a)
+    print(f"Compare A: {option_a["name"]}, a {option_a["description"]}, from {option_a["country"]}.")
+    followers_a = option_a["follower_count"]
+    print(art.vs)
 
     option_b = choice(data)
-    print(option_b)
+    print(f"Compare B: {option_b["name"]}, a {option_b["description"]}, from {option_b["country"]}.")
+    follwers_b = option_b["follower_count"]
+   
+    go_playin = keep_going(option_a["follower_count"], option_b["follower_count"])
+
+
+print("Game over")
+   
