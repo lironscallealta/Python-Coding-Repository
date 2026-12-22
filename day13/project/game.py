@@ -1,70 +1,74 @@
-from game_data import data
 from random import choice
+
 import art
+from game_data import data
 
 
-def keep_going(a: int, b: int) -> bool:
+def is_choice_correct(followers_a: int, followers_b: int) -> bool:
+    """Ask the player to choose the account with more followers."""
+    player_choice = input("Who has more followers? Type 'A' or 'B':\n").strip().upper()
 
-    your_choose = input("Who has more followers? Type 'A' or 'B':\n").upper().strip()
-    while your_choose not in ["A", "B"]:
-        your_choose = input("Who has more followers? Type 'A' or 'B'\n:").upper().strip()
+    while player_choice not in ["A", "B"]:
+        player_choice = input("Please choose 'A' or 'B':\n").strip().upper()
 
-    if your_choose == "A":
-        if a > b:
-            return True
-        else:
-            return False
-    else:
-        if b > a:
-            return True
-        else:
-            return False
+    if player_choice == "A":
+        return followers_a > followers_b
+
+    return followers_b > followers_a
 
 
-def game():
-
-    lives = 0
+def game() -> None:
+    """Run the Higher or Lower follower guessing game."""
+    score = 0
     print(art.logo)
 
-    option_a = choice(data)
-    # print(option_a["follower_count"]) ## for debugging use it
+    account_a = choice(data)
     print(
-        f"Compare A: {option_a["name"]}, a {option_a["description"]}, from {option_a["country"]}."
+        f"Compare A: {account_a['name']} "
+        f"({account_a['description']}, from {account_a['country']})."
     )
 
     print(art.vs)
 
-    option_b = choice(data)
-    # print(option_b["follower_count"]) ## for debugging use it
+    account_b = choice(data)
     print(
-        f"Compare B: {option_b["name"]}, a {option_b["description"]}, from {option_b["country"]}."
+        f"Compare B: {account_b['name']} "
+        f"({account_b['description']}, from {account_b['country']})."
     )
-    go_playin = keep_going(option_a["follower_count"], option_b["follower_count"])
+
+    is_correct = is_choice_correct(
+        account_a["follower_count"],
+        account_b["follower_count"],
+    )
 
     print("\n" * 30)
 
-    while go_playin:
-        lives += go_playin
-        print(f"Yout lives: {lives}")
-        option_a = option_b
+    while is_correct:
+        score += 1
+        print(f"Your score: {score}")
+
+        account_a = account_b
         print(
-            f"Compare A: {option_a["name"]}, a {option_a["description"]}, from {option_a["country"]}."
+            f"Compare A: {account_a['name']} "
+            f"({account_a['description']}, from {account_a['country']})."
         )
-        # followers_a = option_a["follower_count"]
-        # print(option_a["follower_count"]) ## for debugging use it
+
         print(art.vs)
 
-        option_b = choice(data)
+        account_b = choice(data)
         print(
-            f"Compare B: {option_b["name"]}, a {option_b["description"]}, from {option_b["country"]}."
+            f"Compare B: {account_b['name']} "
+            f"({account_b['description']}, from {account_b['country']})."
         )
-        # follwers_b = option_b["follower_count"]
-        # print(option_b["follower_count"]) ## for debugging use it
 
-        go_playin = keep_going(option_a["follower_count"], option_b["follower_count"])
+        is_correct = is_choice_correct(
+            account_a["follower_count"],
+            account_b["follower_count"],
+        )
+
         print("\n" * 30)
 
-    print("Game over")
+    print(f"Game over! Your final score is {score}.")
 
 
 game()
