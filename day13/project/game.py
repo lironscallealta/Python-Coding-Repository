@@ -29,23 +29,27 @@ def keep_going(a: int, b: int) -> bool:
         return False
 
 
+def choosen(option_1_a: int, option_2_b, int):
+    your_choose = input("Who has more followers? Type 'A' or 'B':").upper().strip()
+    if your_choose == "A":
+        return option_1_a
+    else:
+        return option_2_b
+
+
 # ganador b pasa a ser a
 option_a = choice(data)
 print(option_a)
 option_b = choice(data)
 print(option_b)
 
+
 # followers_a = option_a["follower_count"]
 # followers_b = option_b["follower_count"]
 while True:
+
     option_a = option_b
     print(option_a)
-    
+
     option_b = choice(data)
     print(option_b)
-
-    keep_going()
-    
-
-
-
