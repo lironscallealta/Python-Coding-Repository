@@ -47,7 +47,7 @@ def game():
         print(
             f"Compare A: {option_a["name"]}, a {option_a["description"]}, from {option_a["country"]}."
         )
-        followers_a = option_a["follower_count"]
+        #followers_a = option_a["follower_count"]
         # print(option_a["follower_count"]) ## for debugging use it
         print(art.vs)
 
@@ -55,7 +55,7 @@ def game():
         print(
             f"Compare B: {option_b["name"]}, a {option_b["description"]}, from {option_b["country"]}."
         )
-        follwers_b = option_b["follower_count"]
+        #follwers_b = option_b["follower_count"]
         # print(option_b["follower_count"]) ## for debugging use it
 
         go_playin = keep_going(option_a["follower_count"], option_b["follower_count"])
