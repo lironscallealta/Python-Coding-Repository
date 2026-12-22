@@ -10,15 +10,12 @@ def game() -> None:
     print(art.logo)
 
     account_a = choice(data)
-    print(f"Compare A: {format_account(account_a)} ")
-
-    print(art.vs)
-
     account_b = choice(data)
-
     while account_b == account_a:
         account_b = choice(data)
-        
+
+    print(f"Compare A: {format_account(account_a)} ")
+    print(art.vs)
     print(f"Compare B: {format_account(account_b)}")
 
     is_correct = is_choice_correct(
@@ -33,15 +30,12 @@ def game() -> None:
         print(f"Your score: {score}")
 
         account_a = account_b
-        print(f"Compare A: {format_account(account_a)} ")
-
-        print(art.vs)
-
         account_b = choice(data)
-
         while account_b == account_a:
             account_b = choice(data)
-
+            
+        print(f"Compare A: {format_account(account_a)} ")
+        print(art.vs)
         print(f"Compare B: {format_account(account_b)}")
 
         is_correct = is_choice_correct(
