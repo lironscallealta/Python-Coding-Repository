@@ -10,7 +10,7 @@ def type_of_coffees_menu() -> None:
     counter = 0
     print("What would you like?: ", end="")
     for name in MENU:
-        print(end=name.capitalize())
+        print(end=f"{name.capitalize()} ${MENU[name]["cost"]}")
         counter += 1
 
         if len(MENU) == counter:
@@ -45,7 +45,7 @@ def exit_program() -> bool:
     off_program = False
     get_out = ""
     while not get_out in ["y", "n"]:
-        get_out = input("Do you want to close program?: y/n").lower().strip()
+        get_out = input("Do you want to close program?: y/n: ").lower().strip()
         if get_out == "y":
             off_program = True
             sleep(0.2)
@@ -122,9 +122,10 @@ def cofee_software() -> None:
 
 
 def amount_coins() -> float:
+
     total = 0
-    
     money_amounts = {"quarters": 0.25, "dimes": 0.10, "nickles": 0.05, "pennies": 0.01}
+
     try:
         amount_quarters = int(input("how many quarters?: "))
         total += money_amounts["quarters"] * amount_quarters
@@ -134,9 +135,11 @@ def amount_coins() -> float:
         total += money_amounts["nickles"] * amount_nickles
         amount_pennies = int(input("How many pennies?: "))
         total += money_amounts["pennies"] * amount_pennies
+
         total_format = float(f"{total:.2f}")
         print(total_format)
         return total_format
+
     except ValueError:
         print("Please enter a whole number for each coin type.")
         return amount_coins()

@@ -30,5 +30,3 @@ resources = {
     "coffee": 100,
 }
 
-
-
