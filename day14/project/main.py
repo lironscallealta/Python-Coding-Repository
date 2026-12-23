@@ -3,6 +3,8 @@ import art  # NOTE: to write emojis windows + .
 from time import sleep
 
 OFF_ = False
+MONEY_MACHINE = 0
+
 
 
 def type_of_coffees_menu() -> None:
@@ -27,17 +29,19 @@ def coffee_right(your_choice: str, choices: list) -> str:
     return your_choice
 
 
-def report() -> None:
+def report(money_machine: float) -> None:
     "show resources available information"
+    
     for resource in resources:
         amount = resources[resource]
         unit = "ml"
-        print(f"{resource}: {amount}", end="")
+        print(f"{resource.capitalize()}: {amount}", end="")
         if resource == "coffee":
             unit = "g"
             print(f"{unit}.")
         else:
             print(f"{unit}.")
+    print(f"Money: ${money_machine:.2f}.")
 
 
 def exit_program() -> bool:
@@ -72,7 +76,7 @@ def modes_settings() -> None:
     option = input("")
     match option:
         case "0":
-            report()
+            report(money_machine= MONEY_MACHINE)
         case "1":
             print("changing ingredients")
         case "2":
@@ -100,7 +104,7 @@ def restart_machine() -> None:
 
 
 def modes() -> None:
-
+    
     print(art.coffee_ASCII)
     while not OFF_:
 
@@ -110,7 +114,7 @@ def modes() -> None:
         option = input()
         match option:
             case "0":
-                report()
+                report(money_machine= MONEY_MACHINE)
             case "1":
                 coffee_software()
             case "2":
@@ -123,6 +127,7 @@ def modes() -> None:
 
 def coffee_software() -> None:
     coffe_flavours_list = list(MENU.keys())
+    
 
     type_of_coffees_menu()
     coffee = input(f":\n").lower().strip()
@@ -151,10 +156,13 @@ def updating_resources(coffee_selection: str) -> None:
 
 
 def shoping_succesful(
-    user_coins_total: float, cost_product: float, coffee_product: str
+    total_machine: float,user_coins_total: float, cost_product: float, coffee_product: str
 ) -> bool:
+    '''check if trasaction is succesful'''
+   
 
     if user_coins_total >= cost_product:
+        total_machine += cost_product
         if user_coins_total > cost_product:
             sleep(0.5)
             print(f"Take your change {abs(cost_product - user_coins_total):.2f}")
@@ -169,7 +177,7 @@ def shoping_succesful(
         sleep(1.0)
         print("   .")
         sleep(0.8)
-        print("There you go! Enjoy")
+        print(f"There is you {coffee_product}! Enjoy")
         sleep(0.8)
         return True
     else:
@@ -192,10 +200,8 @@ def amount_coins(coffee: str) -> float:
             print(f"(${cost - total:.2f}) money you need to buy\n")
             amount_quarters = int(input(f"how many quarters?({money_amounts[i]}): "))
             total += money_amounts[i] * amount_quarters
-            print(
-                f"You insert ${amount_quarters * money_amounts[i]:.2f}\nTotal= ${total:.2f}\n"
-            )
-            buy_succesful = shoping_succesful(user_coins_total = total, cost_product= cost, coffee_product= coffee)
+            print(f"You insert ${amount_quarters * money_amounts[i]:.2f}\nTotal= ${total:.2f}\n")
+            buy_succesful = shoping_succesful(total_machine=MONEY_MACHINE, user_coins_total = total, cost_product= cost, coffee_product= coffee)
             if buy_succesful:
                 break
                 
