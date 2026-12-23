@@ -1,5 +1,6 @@
 from data import resources, MENU
 import art  # NOTE: to write emojis windows + .
+from time import sleep
 
 
 def type_of_coffees_menu() -> None:
@@ -38,7 +39,7 @@ def report() -> None:
 
 
 def exit():
-    '''Turn off the coffee machine by writting y or n. Return a bool'''
+    """Turn off the coffee machine by writting y or n. Return a bool"""
     exit = False
     get_out = input("Do you want to close program?: y/n").lower().strip()
     while not get_out in ["y", "n"]:
@@ -48,7 +49,7 @@ def exit():
     return exit
 
 
-def modes_settings():
+def modes_settings() -> None:
     print(f"1- custom recipe")
     print(f"2- exit")
     print(f"3- restart machine")
@@ -59,11 +60,23 @@ def modes_settings():
         case "2":
             exit()
         case "3":
-            modes()
-        
+            restart_machine()
+            
 
+def restart_machine() -> None:
+    sleep(0.2)
+    print("Restart")
+    sleep(0.5)
+    print(".", end="")
+    sleep(0.5)
+    print(" .", end="")
+    sleep(1.0)
+    print("  .", end="")
+    sleep(0.8)
+    print("I hope see you soon here...")
+    modes()
 
-def modes():
+def modes() -> None:
     working_out = True
     print(art.coffee_ASCII)
     while working_out:
@@ -75,17 +88,18 @@ def modes():
             case "1":
                 cofee_software()
             case "2":
-                modes_settings()
+                modes_settings()    
             case _:
                 print("You must press or write 1 or 2")
 
 
-def cofee_software():
+def cofee_software() -> None:
     coffe_flavours = list(MENU.keys())
-    
+
     type_of_coffees_menu()
     coffee_choice = input(f":\n").lower().strip()
     coffee_right(coffee_choice, coffe_flavours)
     report()
+
 
 modes()
