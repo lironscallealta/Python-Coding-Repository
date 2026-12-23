@@ -4,7 +4,6 @@ from time import sleep
 
 OFF_ = False
 
-
 def type_of_coffees_menu() -> None:
     """asking your preference. Returning a print statement with flavours and costs"""
     counter = 0
@@ -78,7 +77,7 @@ def modes_settings() -> None:
         case "2":
             OFF_ = exit_program()
             print(f"\nturning off: {OFF_}\n")
-            print("Finishing")
+            
         case "3":
             restart_machine()
         case "4":
@@ -117,6 +116,8 @@ def modes() -> None:
                 modes_settings()
             case _:
                 print("You must press or write 1 or 2")
+                
+    print("Finishing")
 
 
 def coffee_software() -> None:
@@ -178,8 +179,11 @@ def amount_coins(coffee: str) -> float:
                 print(".", end="")
                 sleep(1.0)
                 print("  .", end="")
+                sleep(1.0)
+                print("   .")
                 sleep(0.8)
                 print("There you go! Enjoy")
+                sleep(0.8)
                 break
             index += 1   
             if total < cost and len(money_amounts) == index:
