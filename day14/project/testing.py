@@ -1,23 +1,20 @@
 from data import resources, MENU
 def updating_resources(coffee_selection: str):
 
-    water = resources["water"] 
-    coffe = resources["coffee"]
-    milk = resources["milk"]
+    order_ingredients = list(MENU[coffee_selection]["ingredients"].keys())
+    # for x in MENU:
+    #     pass
+        #print(MENU[coffee_selection]["ingredients"][i])
 
-    resources_selection = list(MENU[coffee_selection]["ingredients"].keys())
-    print(MENU[coffee_selection]["ingredients"]["water"])
-    print("------",resources_selection)
-    
-    #print(water, coffee, milk)
-    iteration = 0
-    for resource in resources:
-        
-        
-        resources[resource] = resources[resource] - resources_selection[iteration]
 
-    print(resources)
+    for index in range(len(order_ingredients)):
+   
+        ingredient = order_ingredients[index]
+        
+        print(f"{ingredient} - {resources[ingredient]} - {MENU[coffee_selection]["ingredients"][ingredient]} ")
+        index += 1
+
         
         
 
-updating_resources("latte")
+updating_resources("espresso")
