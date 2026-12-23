@@ -9,7 +9,7 @@ import art
 # print(art.coffee_ASCII)
 
 
-def type_of_coffes_menu() -> None:
+def type_of_coffees_menu() -> None:
     """asking your preference. Returning a print statement with flavours"""
     counter = 0
     print("What would you like?: ", end="")
@@ -23,15 +23,28 @@ def type_of_coffes_menu() -> None:
             print(end=", ")
 
 
-def coffe_right(your_choice: str, choices: list) -> str:
-    '''cheking in your choice amoung the options'''
+def coffee_right(your_choice: str, choices: list) -> str:
+    """cheking in your choice amoung the options"""
     while your_choice not in choices:
-        type_of_coffes_menu()
+        type_of_coffees_menu()
         your_choice = input(": ").lower().strip()
     return your_choice
 
 
+def report() -> None:
+    for resource in resources:
+        amount = resources[resource]
+        unit = "ml"
+        print(f"{resource}: {amount}", end = "")
+        if amount == "coffee":
+            unit = "g"
+            print(f"{unit}")
+        else:
+            print(f"{unit}")
+
+
 coffe_flavours = list(MENU.keys())
-type_of_coffes_menu()
-coffe_choice = input(f":\n").lower().strip()
-coffe_right(coffe_choice, coffe_flavours)
+type_of_coffees_menu()
+coffee_choice = input(f":\n").lower().strip()
+coffee_right(coffee_choice, coffe_flavours)
+report()
