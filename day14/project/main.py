@@ -91,7 +91,7 @@ def restart_machine() -> None:
     print("  .", end="")
     sleep(0.8)
     print("Reestarting machine")
-    modes()
+    return modes()
 
 
 def modes() -> None:
@@ -118,27 +118,30 @@ def cofee_software() -> None:
     coffee_choice = input(f":\n").lower().strip()
     coffee_right(coffee_choice, coffe_flavours)
     report()
+    amount_coins()
 
 
-def process_coins():
-
-    quarters = 0.25
-    dimes = 0.10
-    nickles = 0.05
-    pennies = 0.01
-    money_amounts = {quarters: 0.25, dimes: 0.10, nickles: 0.05, pennies: 0.01}
-
-    amount_quarters = input("how many quarters?: ")
-    amount_dimes = input("ow many dimes?: ")
-    amount_nickles = input("ow many nickles?: ")
-    amount_pennies = input("ow many pennies?: ")
+def amount_coins() -> float:
+    total = 0
+    
+    money_amounts = {"quarters": 0.25, "dimes": 0.10, "nickles": 0.05, "pennies": 0.01}
+    try:
+        amount_quarters = int(input("how many quarters?: "))
+        total += money_amounts["quarters"] * amount_quarters
+        amount_dimes = int(input("How many dimes?: "))
+        total += money_amounts["dimes"] * amount_dimes
+        amount_nickles = int(input("How many nickles?: "))
+        total += money_amounts["nickles"] * amount_nickles
+        amount_pennies = int(input("How many pennies?: "))
+        total += money_amounts["pennies"] * amount_pennies
+        total_format = float(f"{total:.2f}")
+        print(total_format)
+        return total_format
+    except ValueError:
+        print("Please enter a whole number for each coin type.")
+        return amount_coins()
 
 
 modes()
 
-# Please insert coins.
-# how many quarters?: 1
-# how many dimes?: 2
-# how many nickles?: 3
-# how many pennies?: 1
 # Sorry that's not enough money. Money refunded.
