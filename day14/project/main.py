@@ -4,6 +4,7 @@ from time import sleep
 
 OFF_ = False
 
+
 def type_of_coffees_menu() -> None:
     """asking your preference. Returning a print statement with flavours"""
     counter = 0
@@ -58,9 +59,8 @@ def exit_program() -> bool:
             sleep(0.8)
             print("I hope see you soon here...")
             return off_program
-            
+
     return off_program
-    
 
 
 def modes_settings() -> None:
@@ -75,6 +75,7 @@ def modes_settings() -> None:
         case "2":
             OFF_ = exit_program()
             print(f"\nturning off: {OFF_}\n")
+            print("Finishing")
         case "3":
             restart_machine()
 
@@ -94,7 +95,7 @@ def restart_machine() -> None:
 
 
 def modes() -> None:
-    
+
     print(art.coffee_ASCII)
     while not OFF_:
         print("Choose one by pressing or writting depending on your device:")
@@ -108,8 +109,6 @@ def modes() -> None:
                 modes_settings()
             case _:
                 print("You must press or write 1 or 2")
-    print("Finishing")
-                
 
 
 def cofee_software() -> None:
