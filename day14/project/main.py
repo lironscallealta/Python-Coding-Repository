@@ -103,7 +103,7 @@ def modes() -> None:
 
     print(art.coffee_ASCII)
     while not OFF_:
-        
+
         print(f"\n1- Menu")
         print(f"2- Settings\n")
         print("Choose one by pressing or writting depending on your device:")
@@ -126,10 +126,11 @@ def coffee_software() -> None:
     coffee = input(f":\n").lower().strip()
     coffee_choice = coffee_right(coffee, coffe_flavours_list)
     updating_resources(coffee_choice)
-    spent_user = amount_coins()
+    spent_user = amount_coins(coffee_choice)
+    print(spent_user, "HOHOHOHOOHOH")
 
 
-def updating_resources(coffee_selection: str) ->None:
+def updating_resources(coffee_selection: str) -> None:
     """sustracting amount ingredientes from dict[resources]. Updating dict of resources"""
     order_ingredients = list(MENU[coffee_selection]["ingredients"].keys())
     # print(resources) # for debugging
@@ -148,32 +149,37 @@ def updating_resources(coffee_selection: str) ->None:
     # print(resources) # for debugging
 
 
-    pass
-
-def amount_coins() -> float:
+def amount_coins(coffee: str) -> float:
 
     total = 0
     money_amounts = {"quarters": 0.25, "dimes": 0.10, "nickles": 0.05, "pennies": 0.01}
+    cost = MENU[coffee]["cost"]
 
     try:
-        amount_quarters = int(input("how many quarters?: "))
-        total += money_amounts["quarters"] * amount_quarters
-        amount_dimes = int(input("How many dimes?: "))
-        total += money_amounts["dimes"] * amount_dimes
-        amount_nickles = int(input("How many nickles?: "))
-        total += money_amounts["nickles"] * amount_nickles
-        amount_pennies = int(input("How many pennies?: "))
-        total += money_amounts["pennies"] * amount_pennies
-
+        #quarters
+        amount_quarters = int(input(f"how many quarters?({money_amounts['quarters']}): "))
+        total += money_amounts[f"quarters"] * amount_quarters
+        print(f"You insert ${amount_quarters * money_amounts['quarters']}\nTotal= ${total}\n${cost - total} money left\n")
+        #dimes
+        amount_dimes = int(input(f"How many dimes?({money_amounts['dimes']}): "))
+        total += money_amounts[f"dimes"] * amount_dimes
+        print(f"You insert ${amount_dimes * money_amounts['quarters']}\nTotal= ${total}\n${cost - total} money left\n")
+        #nickles
+        amount_nickles = int(input(f"How many nickles?({money_amounts['nickles']}): "))
+        total += money_amounts[f"nickles"] * amount_nickles
+        print(f"You insert ${amount_nickles * money_amounts['quarters']}\nTotal= ${total}\n${cost - total} money left\n")
+        #pennies
+        amount_pennies = int(input(f"How many pennies?({money_amounts['pennies']}): "))
+        total += money_amounts[f"pennies"] * amount_pennies
+        print(f"You insert ${amount_pennies * money_amounts['quarters']}\nTotal= ${total}\n${cost - total} money left\n")
+        #format and results
         total_format = float(f"{total:.2f}")
         print(total_format)
         return total_format
 
     except ValueError:
         print("Please enter a whole number for each coin type.")
-        return amount_coins()
-
-
+        return amount_coins(coffee)
 
 
 modes()
