@@ -127,7 +127,7 @@ def coffee_software() -> None:
     coffee_choice = coffee_right(coffee, coffe_flavours_list)
     updating_resources(coffee_choice)
     spent_user = amount_coins(coffee_choice)
-    print(spent_user, "HOHOHOHOOHOH")
+    print("You spent", spent_user)
 
 
 def updating_resources(coffee_selection: str) -> None:
@@ -154,24 +154,30 @@ def amount_coins(coffee: str) -> float:
     total = 0
     money_amounts = {"quarters": 0.25, "dimes": 0.10, "nickles": 0.05, "pennies": 0.01}
     cost = MENU[coffee]["cost"]
-
+    print(len(money_amounts))
     try:
-        #quarters
-        amount_quarters = int(input(f"how many quarters?({money_amounts['quarters']}): "))
-        total += money_amounts[f"quarters"] * amount_quarters
-        print(f"You insert ${amount_quarters * money_amounts['quarters']}\nTotal= ${total}\n${cost - total} money left\n")
-        #dimes
-        amount_dimes = int(input(f"How many dimes?({money_amounts['dimes']}): "))
-        total += money_amounts[f"dimes"] * amount_dimes
-        print(f"You insert ${amount_dimes * money_amounts['quarters']}\nTotal= ${total}\n${cost - total} money left\n")
-        #nickles
-        amount_nickles = int(input(f"How many nickles?({money_amounts['nickles']}): "))
-        total += money_amounts[f"nickles"] * amount_nickles
-        print(f"You insert ${amount_nickles * money_amounts['quarters']}\nTotal= ${total}\n${cost - total} money left\n")
-        #pennies
-        amount_pennies = int(input(f"How many pennies?({money_amounts['pennies']}): "))
-        total += money_amounts[f"pennies"] * amount_pennies
-        print(f"You insert ${amount_pennies * money_amounts['quarters']}\nTotal= ${total}\n${cost - total} money left\n")
+        for i in money_amounts:
+            print(i)
+            amount_quarters = int(input(f"how many quarters?({money_amounts[i]}): "))
+            total += money_amounts[i] * amount_quarters
+            print(f"You insert ${amount_quarters * money_amounts[i]:.2f}\nTotal= ${total}\n${cost - total:.2f} money left to buy\n")  
+            if total >= cost:
+                if total > cost:
+                    print(f"Take your change {abs(cost - total):.2f}")
+                sleep(0.2)
+                print(f"delivering {coffee}")
+                sleep(0.5)
+                print("wait few seconds", end="")
+                sleep(0.5)
+                print(". .", end="")
+                sleep(1.0)
+                print("    .", end="")
+                sleep(0.8)
+                print("There you go! Enjoy")
+                break                
+
+
+       
         #format and results
         total_format = float(f"{total:.2f}")
         print(total_format)
