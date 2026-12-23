@@ -6,7 +6,7 @@ OFF_ = False
 
 
 def type_of_coffees_menu() -> None:
-    """asking your preference. Returning a print statement with flavours"""
+    """asking your preference. Returning a print statement with flavours and costs"""
     counter = 0
     print("What would you like?: ", end="")
     for name in MENU:
@@ -65,11 +65,14 @@ def exit_program() -> bool:
 
 def modes_settings() -> None:
     global OFF_
-    print(f"1- custom recipe")
+    print(f"\n1- custom recipe")
     print(f"2- exit")
     print(f"3- restart machine")
+    print(f"4- Developer settings\n")
     option = input("")
     match option:
+        case "0":
+            report()
         case "1":
             print("changing ingredients")
         case "2":
@@ -78,6 +81,8 @@ def modes_settings() -> None:
             print("Finishing")
         case "3":
             restart_machine()
+        case "4":
+            print(f"To view resources machine press 0:")
 
 
 def restart_machine() -> None:
@@ -98,28 +103,37 @@ def modes() -> None:
 
     print(art.coffee_ASCII)
     while not OFF_:
+        
+        print(f"\n1- Menu")
+        print(f"2- Settings\n")
         print("Choose one by pressing or writting depending on your device:")
-        print(f"1- Menu")
-        print(f"2- Settings")
-        option = input("")
+        option = input()
         match option:
+            case "0":
+                report()
             case "1":
-                cofee_software()
+                coffee_software()
             case "2":
                 modes_settings()
             case _:
                 print("You must press or write 1 or 2")
 
 
-def cofee_software() -> None:
-    coffe_flavours = list(MENU.keys())
+def coffee_software() -> None:
+    coffe_flavours_list = list(MENU.keys())
 
     type_of_coffees_menu()
-    coffee_choice = input(f":\n").lower().strip()
-    coffee_right(coffee_choice, coffe_flavours)
-    report()
-    amount_coins()
+    coffee = input(f":\n").lower().strip()
+    coffee_choice = coffee_right(coffee, coffe_flavours_list)
+    updating_resources(coffee_choice)
+    spent_user = amount_coins()
 
+
+def updating_resources(coffee_selection: str):
+    discount_resources = MENU[coffee_selection]["ingredients"]
+
+
+    pass
 
 def amount_coins() -> float:
 
