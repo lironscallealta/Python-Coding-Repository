@@ -4,6 +4,7 @@ from time import sleep
 
 OFF_ = False
 
+
 def type_of_coffees_menu() -> None:
     """asking your preference. Returning a print statement with flavours and costs"""
     counter = 0
@@ -77,7 +78,7 @@ def modes_settings() -> None:
         case "2":
             OFF_ = exit_program()
             print(f"\nturning off: {OFF_}\n")
-            
+
         case "3":
             restart_machine()
         case "4":
@@ -116,7 +117,7 @@ def modes() -> None:
                 modes_settings()
             case _:
                 print("You must press or write 1 or 2")
-                
+
     print("Finishing")
 
 
@@ -128,7 +129,6 @@ def coffee_software() -> None:
     coffee_choice = coffee_right(coffee, coffe_flavours_list)
     updating_resources(coffee_choice)
     spent_user = amount_coins(coffee_choice)
-    
 
 
 def updating_resources(coffee_selection: str) -> None:
@@ -150,9 +150,36 @@ def updating_resources(coffee_selection: str) -> None:
     # print(resources) # for debugging
 
 
-def amount_coins(coffee: str) -> float:
+def shoping_succesful(
+    user_coins_total: float, cost_product: float, coffee_product: str
+) -> bool:
 
-    total = 0
+    if user_coins_total >= cost_product:
+        if user_coins_total > cost_product:
+            sleep(0.5)
+            print(f"Take your change {abs(cost_product - user_coins_total):.2f}")
+        sleep(0.2)
+        print(f"delivering {coffee_product}")
+        sleep(0.5)
+        print("wait few seconds")
+        sleep(0.5)
+        print(".", end="")
+        sleep(1.0)
+        print("  .", end="")
+        sleep(1.0)
+        print("   .")
+        sleep(0.8)
+        print("There you go! Enjoy")
+        sleep(0.8)
+        return True
+    else:
+        return False
+
+
+def amount_coins(coffee: str) -> float:
+    """count coints from user and make refund just in case"""
+
+    total = 0.0
     money_amounts = {"quarters": 0.25, "dimes": 0.10, "nickles": 0.05, "pennies": 0.01}
     cost = MENU[coffee]["cost"]
     index = 0
@@ -165,32 +192,18 @@ def amount_coins(coffee: str) -> float:
             print(f"(${cost - total:.2f}) money you need to buy\n")
             amount_quarters = int(input(f"how many quarters?({money_amounts[i]}): "))
             total += money_amounts[i] * amount_quarters
-            print(f"You insert ${amount_quarters * money_amounts[i]:.2f}\nTotal= ${total:.2f}\n")  
-            
-            if total >= cost:
-                if total > cost:
-                    sleep(0.5)
-                    print(f"Take your change {abs(cost - total):.2f}")
-                sleep(0.2)
-                print(f"delivering {coffee}")
-                sleep(0.5)
-                print("wait few seconds")
-                sleep(0.5)
-                print(".", end="")
-                sleep(1.0)
-                print("  .", end="")
-                sleep(1.0)
-                print("   .")
-                sleep(0.8)
-                print("There you go! Enjoy")
-                sleep(0.8)
+            print(
+                f"You insert ${amount_quarters * money_amounts[i]:.2f}\nTotal= ${total:.2f}\n"
+            )
+            buy_succesful = shoping_succesful(user_coins_total = total, cost_product= cost, coffee_product= coffee)
+            if buy_succesful:
                 break
-            index += 1   
+                
+            index += 1
             if total < cost and len(money_amounts) == index:
                 print(f"Sorry that's not enough money. Money refunded {total:.2f}.")
-                         
-       
-        #format and results
+
+        # format and results
         total_format = float(f"{total:.2f}")
         return total_format
 
@@ -201,4 +214,3 @@ def amount_coins(coffee: str) -> float:
 
 modes()
 
-# Sorry that's not enough money. Money refunded.
