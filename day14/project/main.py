@@ -2,6 +2,7 @@ from data import resources, MENU
 import art  # NOTE: to write emojis windows + .
 from time import sleep
 
+OFF_ = False
 
 def type_of_coffees_menu() -> None:
     """asking your preference. Returning a print statement with flavours"""
@@ -38,18 +39,32 @@ def report() -> None:
             print(f"{unit}.")
 
 
-def exit():
+def exit_program() -> bool:
     """Turn off the coffee machine by writting y or n. Return a bool"""
-    exit = False
-    get_out = input("Do you want to close program?: y/n").lower().strip()
+    off_program = False
+    get_out = ""
     while not get_out in ["y", "n"]:
         get_out = input("Do you want to close program?: y/n").lower().strip()
         if get_out == "y":
-            exit = True
-    return exit
+            off_program = True
+            sleep(0.2)
+            print("Shooting Down")
+            sleep(0.5)
+            print(".", end="")
+            sleep(0.5)
+            print(" .", end="")
+            sleep(1.0)
+            print("  .", end="")
+            sleep(0.8)
+            print("I hope see you soon here...")
+            return off_program
+            
+    return off_program
+    
 
 
 def modes_settings() -> None:
+    global OFF_
     print(f"1- custom recipe")
     print(f"2- exit")
     print(f"3- restart machine")
@@ -58,10 +73,11 @@ def modes_settings() -> None:
         case "1":
             print("changing ingredients")
         case "2":
-            exit()
+            OFF_ = exit_program()
+            print(f"\nturning off: {OFF_}\n")
         case "3":
             restart_machine()
-            
+
 
 def restart_machine() -> None:
     sleep(0.2)
@@ -73,13 +89,14 @@ def restart_machine() -> None:
     sleep(1.0)
     print("  .", end="")
     sleep(0.8)
-    print("I hope see you soon here...")
+    print("Reestarting machine")
     modes()
 
+
 def modes() -> None:
-    working_out = True
+    
     print(art.coffee_ASCII)
-    while working_out:
+    while not OFF_:
         print("Choose one by pressing or writting depending on your device:")
         print(f"1- Menu")
         print(f"2- Settings")
@@ -88,9 +105,11 @@ def modes() -> None:
             case "1":
                 cofee_software()
             case "2":
-                modes_settings()    
+                modes_settings()
             case _:
                 print("You must press or write 1 or 2")
+    print("Finishing")
+                
 
 
 def cofee_software() -> None:
