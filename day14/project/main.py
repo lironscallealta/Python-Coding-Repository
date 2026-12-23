@@ -120,4 +120,25 @@ def cofee_software() -> None:
     report()
 
 
+def process_coins():
+
+    quarters = 0.25
+    dimes = 0.10
+    nickles = 0.05
+    pennies = 0.01
+    money_amounts = {quarters: 0.25, dimes: 0.10, nickles: 0.05, pennies: 0.01}
+
+    amount_quarters = input("how many quarters?: ")
+    amount_dimes = input("ow many dimes?: ")
+    amount_nickles = input("ow many nickles?: ")
+    amount_pennies = input("ow many pennies?: ")
+
+
 modes()
+
+# Please insert coins.
+# how many quarters?: 1
+# how many dimes?: 2
+# how many nickles?: 3
+# how many pennies?: 1
+# Sorry that's not enough money. Money refunded.
