@@ -1,7 +1,5 @@
 from data import resources, MENU
-import art
-
-# to write emojis windows + .
+import art  # NOTE: to write emojis windows + .
 
 
 def type_of_coffees_menu() -> None:
@@ -27,7 +25,7 @@ def coffee_right(your_choice: str, choices: list) -> str:
 
 
 def report() -> None:
-    "show resources available"
+    "show resources available information"
     for resource in resources:
         amount = resources[resource]
         unit = "ml"
@@ -38,45 +36,56 @@ def report() -> None:
         else:
             print(f"{unit}.")
 
+
 def exit():
+    '''Turn off the coffee machine by writting y or n. Return a bool'''
     exit = False
     get_out = input("Do you want to close program?: y/n").lower().strip()
-    while not get_out in ["y","n"] :
-            get_out = input("Do you want to close program?: y/n").lower().strip()
-            if get_out == "y":
-                exit = True
+    while not get_out in ["y", "n"]:
+        get_out = input("Do you want to close program?: y/n").lower().strip()
+        if get_out == "y":
+            exit = True
     return exit
-    
+
 
 def modes_settings():
-    pass
-
+    print(f"1- custom recipe")
+    print(f"2- exit")
+    print(f"3- restart machine")
+    option = input("")
+    match option:
+        case "1":
+            print("changing ingredients")
+        case "2":
+            exit()
+        case "3":
+            modes()
+        
 
 
 def modes():
-    working_out = True    
+    working_out = True
+    print(art.coffee_ASCII)
     while working_out:
-        print("Choose one:")
+        print("Choose one by pressing or writting depending on your device:")
         print(f"1- Menu")
         print(f"2- Settings")
-        option = input("choose one: ")
+        option = input("")
         match option:
             case "1":
                 cofee_software()
             case "2":
-                print()
+                modes_settings()
             case _:
-                print()
-                
-        
+                print("You must press or write 1 or 2")
 
-
-    
 
 def cofee_software():
     coffe_flavours = list(MENU.keys())
-    print(art.coffee_ASCII)
+    
     type_of_coffees_menu()
     coffee_choice = input(f":\n").lower().strip()
     coffee_right(coffee_choice, coffe_flavours)
     report()
+
+modes()
