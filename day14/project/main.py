@@ -129,8 +129,23 @@ def coffee_software() -> None:
     spent_user = amount_coins()
 
 
-def updating_resources(coffee_selection: str):
-    discount_resources = MENU[coffee_selection]["ingredients"]
+def updating_resources(coffee_selection: str) ->None:
+    """sustracting amount ingredientes from dict[resources]. Updating dict of resources"""
+    order_ingredients = list(MENU[coffee_selection]["ingredients"].keys())
+    # print(resources) # for debugging
+
+    for index in range(len(order_ingredients)):
+
+        ingredient = order_ingredients[index]
+
+        # print(f"{ingredient} - {resources[ingredient]} - {MENU[coffee_selection]["ingredients"][ingredient]} ") # for debugging
+
+        resources[ingredient] = (
+            resources[ingredient] - MENU[coffee_selection]["ingredients"][ingredient]
+        )
+        index += 1
+
+    # print(resources) # for debugging
 
 
     pass
@@ -157,6 +172,8 @@ def amount_coins() -> float:
     except ValueError:
         print("Please enter a whole number for each coin type.")
         return amount_coins()
+
+
 
 
 modes()
