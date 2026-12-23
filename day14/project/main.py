@@ -156,13 +156,13 @@ def updating_resources(coffee_selection: str) -> None:
 
 
 def shoping_succesful(
-    total_machine: float,user_coins_total: float, cost_product: float, coffee_product: str
-) -> bool:
+    user_coins_total: float, cost_product: float, coffee_product: str
+) -> float:
     '''check if trasaction is succesful'''
    
 
     if user_coins_total >= cost_product:
-        total_machine += cost_product
+        
         if user_coins_total > cost_product:
             sleep(0.5)
             print(f"Take your change {abs(cost_product - user_coins_total):.2f}")
@@ -179,14 +179,15 @@ def shoping_succesful(
         sleep(0.8)
         print(f"There is you {coffee_product}! Enjoy")
         sleep(0.8)
-        return True
+        return cost_product
     else:
-        return False
+        return 0
 
 
 def amount_coins(coffee: str) -> float:
     """count coints from user and make refund just in case"""
 
+    global MONEY_MACHINE
     total = 0.0
     money_amounts = {"quarters": 0.25, "dimes": 0.10, "nickles": 0.05, "pennies": 0.01}
     cost = MENU[coffee]["cost"]
@@ -201,8 +202,9 @@ def amount_coins(coffee: str) -> float:
             amount_quarters = int(input(f"how many quarters?({money_amounts[i]}): "))
             total += money_amounts[i] * amount_quarters
             print(f"You insert ${amount_quarters * money_amounts[i]:.2f}\nTotal= ${total:.2f}\n")
-            buy_succesful = shoping_succesful(total_machine=MONEY_MACHINE, user_coins_total = total, cost_product= cost, coffee_product= coffee)
+            buy_succesful = shoping_succesful(user_coins_total = total, cost_product= cost, coffee_product= coffee)
             if buy_succesful:
+                MONEY_MACHINE += buy_succesful
                 break
                 
             index += 1
