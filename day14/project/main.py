@@ -3,12 +3,6 @@ import art
 
 # to write emojis windows + .
 
-# TODO: 1 print the report
-# TODO: 2
-
-# print(art.coffee_ASCII)
-
-
 def type_of_coffees_menu() -> None:
     """asking your preference. Returning a print statement with flavours"""
     counter = 0
@@ -32,18 +26,22 @@ def coffee_right(your_choice: str, choices: list) -> str:
 
 
 def report() -> None:
+    "show resources available"
     for resource in resources:
         amount = resources[resource]
         unit = "ml"
         print(f"{resource}: {amount}", end = "")
-        if amount == "coffee":
+        if resource == "coffee":
             unit = "g"
-            print(f"{unit}")
+            print(f"{unit}.")
         else:
-            print(f"{unit}")
+            print(f"{unit}.")
+
+
 
 
 coffe_flavours = list(MENU.keys())
+print(art.coffee_ASCII)
 type_of_coffees_menu()
 coffee_choice = input(f":\n").lower().strip()
 coffee_right(coffee_choice, coffe_flavours)
