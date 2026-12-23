@@ -105,7 +105,7 @@ def modes() -> None:
     while not OFF_:
 
         print(f"\n1- Menu")
-        print(f"2- Settings\n")
+        print(f"2- Settings")
         print("Choose one by pressing or writting depending on your device:")
         option = input()
         match option:
@@ -127,7 +127,7 @@ def coffee_software() -> None:
     coffee_choice = coffee_right(coffee, coffe_flavours_list)
     updating_resources(coffee_choice)
     spent_user = amount_coins(coffee_choice)
-    print("You spent", spent_user)
+    
 
 
 def updating_resources(coffee_selection: str) -> None:
@@ -154,33 +154,40 @@ def amount_coins(coffee: str) -> float:
     total = 0
     money_amounts = {"quarters": 0.25, "dimes": 0.10, "nickles": 0.05, "pennies": 0.01}
     cost = MENU[coffee]["cost"]
-    print(len(money_amounts))
+    index = 0
+    print(f"Insert Coins")
+
     try:
         for i in money_amounts:
-            print(i)
+
+            print(f"\n{coffee.capitalize()} = ${cost}")
+            print(f"(${cost - total:.2f}) money you need to buy\n")
             amount_quarters = int(input(f"how many quarters?({money_amounts[i]}): "))
             total += money_amounts[i] * amount_quarters
-            print(f"You insert ${amount_quarters * money_amounts[i]:.2f}\nTotal= ${total}\n${cost - total:.2f} money left to buy\n")  
+            print(f"You insert ${amount_quarters * money_amounts[i]:.2f}\nTotal= ${total:.2f}\n")  
+            
             if total >= cost:
                 if total > cost:
+                    sleep(0.5)
                     print(f"Take your change {abs(cost - total):.2f}")
                 sleep(0.2)
                 print(f"delivering {coffee}")
                 sleep(0.5)
-                print("wait few seconds", end="")
+                print("wait few seconds")
                 sleep(0.5)
-                print(". .", end="")
+                print(".", end="")
                 sleep(1.0)
-                print("    .", end="")
+                print("  .", end="")
                 sleep(0.8)
                 print("There you go! Enjoy")
-                break                
-
-
+                break
+            index += 1   
+            if total < cost and len(money_amounts) == index:
+                print(f"Sorry that's not enough money. Money refunded {total:.2f}.")
+                         
        
         #format and results
         total_format = float(f"{total:.2f}")
-        print(total_format)
         return total_format
 
     except ValueError:
