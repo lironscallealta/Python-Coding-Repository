@@ -7,7 +7,7 @@ arte_cafeteria = r'''
       /  .--.|   `""---...........---""`   |
      /  /    |                             |
      |  |    |                             |
-      \  \   |     Cafeteria      |
+      \  \   |     Cafeteria               |
        `\ `\ |          Callealta          |
          `\ `|                             |
          _/ /\                             /
