@@ -109,11 +109,14 @@ def coffee_software() -> None:
     type_of_coffees_menu()
     coffee = input(f":\n").lower().strip()
     coffee_choice = coffee_right(coffee, coffe_flavours_list)
-    updating_resources(coffee_choice)
-    spent_user = amount_coins(coffee_choice)
+    refill_or_not = updating_resources(coffee_choice)
+    if refill_or_not:
+        print(f"Machine need to refill")
+    else:
+        amount_coins(coffee_choice)
 
 
-def updating_resources(coffee_selection: str) -> None:
+def updating_resources(coffee_selection: str) -> bool:
     """sustracting amount ingredientes from dict[resources]. Updating dict of resources"""
     order_ingredients = list(MENU[coffee_selection]["ingredients"].keys())
     # print(resources) # for debugging
@@ -124,14 +127,18 @@ def updating_resources(coffee_selection: str) -> None:
         # print(f"{ingredient} - {resources[ingredient]} - {MENU[coffee_selection]["ingredients"][ingredient]} ") # for debugging
         if (resources[ingredient] - MENU[coffee_selection]["ingredients"][ingredient]) < 0:
             print(f"run out of: {ingredient}: {MENU[coffee_selection]["ingredients"][ingredient]}")
+            sleep(0.5)
             print(f"Filling in with at least {abs(resources[ingredient] - MENU[coffee_selection]["ingredients"][ingredient])} of {ingredient}")
+            sleep(0.5)
             Needed_fill = True
     if not Needed_fill:
-        
+
         for index in range(len(order_ingredients)):  
             ingredient = order_ingredients[index] 
             resources[ingredient] = (resources[ingredient] - MENU[coffee_selection]["ingredients"][ingredient])
+            return False
         
+    return True
     # print(resources) # for debugging
 
 
@@ -163,7 +170,7 @@ def shoping_succesful(
         return 0
 
 
-def amount_coins(coffee: str) -> float:
+def amount_coins(coffee: str) -> None:
     """count coints from user and make refund just in case"""
 
     global MONEY_MACHINE
@@ -189,11 +196,7 @@ def amount_coins(coffee: str) -> float:
             index += 1
             if total < cost and len(money_amounts) == index:
                 print(f"Sorry that's not enough money. Money refunded {total:.2f}.")
-
-        # format and results
-        total_format = float(f"{total:.2f}")
-        return total_format
-
+    
     except ValueError:
         print("Please enter a whole number for each coin type.")
         return amount_coins(coffee)
