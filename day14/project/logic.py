@@ -67,34 +67,6 @@ def exit_program() -> bool:
     return off_program
 
 
-def modes_settings() -> None:
-    global OFF_
-    print(f"\n1- custom recipe")
-    print(f"2- Exit")
-    print(f"3- Restart machine")
-    print(f"4- Developer settings: resources, refill\n")
-    print(f"Press any botton to come back")
-    option = input("")
-    match option:
-        case "0":
-            report(money_machine=MONEY_MACHINE)
-        case "1":
-            print("changing ingredients")
-        case "2":
-            OFF_ = exit_program()
-            print(f"\nturning off: {OFF_}\n")
-        case "3":
-            restart_machine()
-        case "4":
-            print(f"To view resources machine press 0:")
-            print(f"Refill machine press 41:")
-        case "41":
-            refill()
-        case _:
-            print("Going back")
-        
-
-
 def restart_machine() -> None:
     sleep(0.2)
     print("Restart")
@@ -107,19 +79,6 @@ def restart_machine() -> None:
     sleep(0.8)
     print("Reestarting machine")
     return main()
-
-
-def coffee_software() -> None:
-    coffe_flavours_list = list(MENU.keys())
-
-    type_of_coffees_menu()
-    coffee = input(f":\n").lower().strip()
-    coffee_choice = coffee_right(coffee, coffe_flavours_list)
-    refill_or_not = updating_resources(coffee_choice)
-    if refill_or_not:
-        print(f"Machine need to refill")
-    else:
-        amount_coins(coffee_choice)
 
 
 def updating_resources(coffee_selection: str) -> bool:
@@ -235,6 +194,45 @@ def refill():
 
 # print(f"{unit}.")            
 
+
+def coffee_software() -> None:
+    coffe_flavours_list = list(MENU.keys())
+
+    type_of_coffees_menu()
+    coffee = input(f":\n").lower().strip()
+    coffee_choice = coffee_right(coffee, coffe_flavours_list)
+    refill_or_not = updating_resources(coffee_choice)
+    if refill_or_not:
+        print(f"Machine need to refill")
+    else:
+        amount_coins(coffee_choice)
+
+
+def modes_settings() -> None:
+    global OFF_
+    print(f"\n1- custom recipe")
+    print(f"2- Exit")
+    print(f"3- Restart machine")
+    print(f"4- Developer settings: resources, refill\n")
+    print(f"Press any botton to come back")
+    option = input("")
+    match option:
+        case "0":
+            report(money_machine=MONEY_MACHINE)
+        case "1":
+            print("changing ingredients")
+        case "2":
+            OFF_ = exit_program()
+            print(f"\nturning off: {OFF_}\n")
+        case "3":
+            restart_machine()
+        case "4":
+            print(f"To view resources machine press 0:")
+            print(f"Refill machine press 41:")
+        case "41":
+            refill()
+        case _:
+            print("Going back")
 
 def main() -> None:
 
