@@ -85,7 +85,7 @@ def updating_resources(coffee_selection: str) -> bool:
     """sustracting amount ingredientes from dict[resources]. Updating dict of resources"""
     order_ingredients = list(MENU[coffee_selection]["ingredients"].keys())
     # print(resources) # for debugging
-    Needed_fill = False
+    Needed_refill = False
     for index in range(len(order_ingredients)):
 
         ingredient = order_ingredients[index]
@@ -101,8 +101,8 @@ def updating_resources(coffee_selection: str) -> bool:
                 f"Add {abs(resources[ingredient] - MENU[coffee_selection]["ingredients"][ingredient])} of {ingredient} to get started"
             )
             sleep(0.5)
-            Needed_fill = True
-    if not Needed_fill:
+            Needed_refill = True
+    if not Needed_refill:
 
         for index in range(len(order_ingredients)):
             ingredient = order_ingredients[index]
