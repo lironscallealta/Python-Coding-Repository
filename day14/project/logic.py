@@ -139,7 +139,7 @@ def updating_resources(coffee_selection: str) -> bool:
             )
             sleep(0.5)
             print(
-                f"Filling in with at least {abs(resources[ingredient] - MENU[coffee_selection]["ingredients"][ingredient])} of {ingredient}"
+                f"Add {abs(resources[ingredient] - MENU[coffee_selection]["ingredients"][ingredient])} of {ingredient} to get started"
             )
             sleep(0.5)
             Needed_fill = True
@@ -228,8 +228,10 @@ def refill():
         resources[i] += fill_amount       
         if i == "coffee":
             unit = "g"
-        print(f"fillin {fill_amount}{unit} of {i}")
-        print(f"{i}: {resources[i]}{unit}")
+        print(f"Refilled the machine with {fill_amount} {unit} of {i}")
+        sleep(1.3)
+        print(f"{i}: {resources[i]} {unit}.")
+        sleep(0.7)
 
 # print(f"{unit}.")            
 
