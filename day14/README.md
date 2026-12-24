@@ -72,9 +72,10 @@ Build a coffee machine program that can serve espresso, latte, and cappuccino. T
 
 ## Project files
 
-- [`main.py`](project/main.py) — coffee machine program.
+- [`main.py`](project/main.py) — starts the program.
+- [`logic.py`](project/logic.py) — handles the menu, orders, payments, and machine settings.
 - [`data.py`](project/data.py) — drink recipes and starting resources.
-- [`coffe_machine_requiriment.py`](project/coffe_machine_requiriment.py) — project notes and requirements.
+- [`art.py`](project/art.py) — coffee machine ASCII art.
 
 ## Run the project
 

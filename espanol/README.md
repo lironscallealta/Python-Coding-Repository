@@ -14,4 +14,6 @@ Traducciones de los ejercicios organizados por día. Se conservan las ideas y la
 - [Día 10 · Blackjack](dia10/README.md)
 - [Día 11 · Primos y juego de adivinanzas](dia11/README.md)
 
+- [Día 14 · Máquina de café](dia14/README.md)
+
 [Volver al repositorio principal](../README.md)
