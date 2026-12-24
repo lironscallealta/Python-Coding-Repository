@@ -122,7 +122,6 @@ def shoping_succesful(
     """check if trasaction is succesful"""
 
     if user_coins_total >= cost_product:
-
         if user_coins_total > cost_product:
             sleep(0.5)
             print(f"Take your change {abs(cost_product - user_coins_total):.2f}")
@@ -146,14 +145,12 @@ def shoping_succesful(
 
 def amount_coins(coffee: str) -> None:
     """count coints from user and make refund just in case"""
-
     global MONEY_MACHINE
     total = 0.0
     money_amounts = {"quarters": 0.25, "dimes": 0.10, "nickles": 0.05, "pennies": 0.01}
     cost = MENU[coffee]["cost"]
     index = 0
     print(f"Insert Coins")
-
     try:
         for i in money_amounts:
 
