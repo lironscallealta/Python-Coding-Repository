@@ -81,39 +81,32 @@ def restart_machine() -> None:
     return main()
 
 
-def updating_resources(coffee_selection: str) -> bool:
-    """sustracting amount ingredientes from dict[resources]. Updating dict of resources"""
+def has_enough_resources(coffee_selection: str) -> bool:
+    """Check the ingredients without changing the machine's resources."""
     order_ingredients = list(MENU[coffee_selection]["ingredients"].keys())
-    # print(resources) # for debugging
     needs_refill = False
-    for index in range(len(order_ingredients)):
 
+    for index in range(len(order_ingredients)):
         ingredient = order_ingredients[index]
-        # print(f"{ingredient} - {resources[ingredient]} - {MENU[coffee_selection]["ingredients"][ingredient]} ") # for debugging
-        if (
-            resources[ingredient] - MENU[coffee_selection]["ingredients"][ingredient]
-        ) < 0:
-            print(
-                f"run out of: {ingredient}: {MENU[coffee_selection]["ingredients"][ingredient]}"
-            )
+        required_amount = MENU[coffee_selection]["ingredients"][ingredient]
+
+        if resources[ingredient] < required_amount:
+            print(f"Not enough {ingredient}.")
             sleep(0.5)
-            print(
-                f"Add {abs(resources[ingredient] - MENU[coffee_selection]["ingredients"][ingredient])} of {ingredient} to get started"
-            )
+            print(f"Add {required_amount - resources[ingredient]} of {ingredient} to get started.")
             sleep(0.5)
             needs_refill = True
-    if not needs_refill:
 
-        for index in range(len(order_ingredients)):
-            ingredient = order_ingredients[index]
-            resources[ingredient] = (
-                resources[ingredient]
-                - MENU[coffee_selection]["ingredients"][ingredient]
-            )
-            return False
+    return not needs_refill
 
-    return True
-    # print(resources) # for debugging
+
+def updating_resources(coffee_selection: str) -> None:
+    """Deduct every ingredient after a successful payment."""
+    order_ingredients = list(MENU[coffee_selection]["ingredients"].keys())
+
+    for index in range(len(order_ingredients)):
+        ingredient = order_ingredients[index]
+        resources[ingredient] -= MENU[coffee_selection]["ingredients"][ingredient]
 
 
 def shoping_succesful(
@@ -143,7 +136,7 @@ def shoping_succesful(
         return 0
 
 
-def amount_coins(coffee: str) -> None:
+def amount_coins(coffee: str) -> bool:
     """count coints from user and make refund just in case"""
     global machine_money
     total = 0.0
@@ -166,7 +159,7 @@ def amount_coins(coffee: str) -> None:
             )
             if payment_result:
                 machine_money += payment_result
-                break
+                return True
 
             index += 1
             if total < cost and len(coin_values) == index:
@@ -175,6 +168,8 @@ def amount_coins(coffee: str) -> None:
     except ValueError:
         print("Please enter a whole number for each coin type.")
         return amount_coins(coffee)
+
+    return False
 
 
 def refill():
@@ -196,13 +191,17 @@ def coffee_software() -> None:
     coffee_flavors = list(MENU.keys())
 
     type_of_coffees_menu()
-    coffee = input(f":\n").lower().strip()
+    coffee = input(":\n").lower().strip()
     coffee_choice = coffee_right(coffee, coffee_flavors)
-    needs_refill = updating_resources(coffee_choice)
-    if needs_refill:
-        print(f"Machine need to refill")
-    else:
-        amount_coins(coffee_choice)
+
+    if not has_enough_resources(coffee_choice):
+        print("The machine needs a refill.")
+        return
+
+    payment_successful = amount_coins(coffee_choice)
+
+    if payment_successful:
+        updating_resources(coffee_choice)
 
 
 def modes_settings() -> None:

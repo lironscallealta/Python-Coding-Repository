@@ -81,39 +81,32 @@ def reiniciar_maquina() -> None:
     return iniciar_maquina()
 
 
-def actualizar_recursos(cafe_elegido: str) -> bool:
-    """Descuenta los ingredientes del pedido del diccionario de recursos."""
+def hay_recursos_suficientes(cafe_elegido: str) -> bool:
+    """Comprueba los ingredientes sin modificar los recursos de la máquina."""
     ingredientes_pedido = list(MENU[cafe_elegido]["ingredientes"].keys())
-    # print(recursos) # para depuración
     necesita_recarga = False
-    for indice in range(len(ingredientes_pedido)):
 
+    for indice in range(len(ingredientes_pedido)):
         ingrediente = ingredientes_pedido[indice]
-        # print(f"{ingrediente} - {recursos[ingrediente]} - {MENU[cafe_elegido]["ingredientes"][ingrediente]} ") # para depuración
-        if (
-            recursos[ingrediente] - MENU[cafe_elegido]["ingredientes"][ingrediente]
-        ) < 0:
-            print(
-                f"se agotó: {ingrediente}: {MENU[cafe_elegido]["ingredientes"][ingrediente]}"
-            )
+        cantidad_necesaria = MENU[cafe_elegido]["ingredientes"][ingrediente]
+
+        if recursos[ingrediente] < cantidad_necesaria:
+            print(f"No hay suficiente {ingrediente}.")
             esperar(0.5)
-            print(
-                f"Agrega {abs(recursos[ingrediente] - MENU[cafe_elegido]["ingredientes"][ingrediente])} de {ingrediente} para continuar"
-            )
+            print(f"Agrega {cantidad_necesaria - recursos[ingrediente]} de {ingrediente} para continuar.")
             esperar(0.5)
             necesita_recarga = True
-    if not necesita_recarga:
 
-        for indice in range(len(ingredientes_pedido)):
-            ingrediente = ingredientes_pedido[indice]
-            recursos[ingrediente] = (
-                recursos[ingrediente]
-                - MENU[cafe_elegido]["ingredientes"][ingrediente]
-            )
-            return False
+    return not necesita_recarga
 
-    return True
-    # print(recursos) # para depuración
+
+def actualizar_recursos(cafe_elegido: str) -> None:
+    """Descuenta todos los ingredientes después de un pago exitoso."""
+    ingredientes_pedido = list(MENU[cafe_elegido]["ingredientes"].keys())
+
+    for indice in range(len(ingredientes_pedido)):
+        ingrediente = ingredientes_pedido[indice]
+        recursos[ingrediente] -= MENU[cafe_elegido]["ingredientes"][ingrediente]
 
 
 def compra_exitosa(
@@ -143,7 +136,7 @@ def compra_exitosa(
         return 0
 
 
-def procesar_monedas(cafe: str) -> None:
+def procesar_monedas(cafe: str) -> bool:
     """Cuenta las monedas y devuelve el dinero si no alcanza."""
     global dinero_maquina
     total = 0.0
@@ -166,7 +159,7 @@ def procesar_monedas(cafe: str) -> None:
             )
             if pago_exitoso:
                 dinero_maquina += pago_exitoso
-                break
+                return True
 
             indice += 1
             if total < costo and len(valores_monedas) == indice:
@@ -175,6 +168,8 @@ def procesar_monedas(cafe: str) -> None:
     except ValueError:
         print("Ingresa un número entero para cada tipo de moneda.")
         return procesar_monedas(cafe)
+
+    return False
 
 
 def recargar():
@@ -196,13 +191,17 @@ def preparar_cafe() -> None:
     cafes_disponibles = list(MENU.keys())
 
     mostrar_menu_cafes()
-    cafe = input(f":\n").lower().strip()
+    cafe = input(":\n").lower().strip()
     cafe_elegido = obtener_cafe_valido(cafe, cafes_disponibles)
-    necesita_recarga = actualizar_recursos(cafe_elegido)
-    if necesita_recarga:
-        print(f"La máquina necesita una recarga")
-    else:
-        procesar_monedas(cafe_elegido)
+
+    if not hay_recursos_suficientes(cafe_elegido):
+        print("La máquina necesita una recarga.")
+        return
+
+    pago_exitoso = procesar_monedas(cafe_elegido)
+
+    if pago_exitoso:
+        actualizar_recursos(cafe_elegido)
 
 
 def menu_configuracion() -> None:
