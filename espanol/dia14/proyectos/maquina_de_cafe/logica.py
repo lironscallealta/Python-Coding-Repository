@@ -29,8 +29,8 @@ def obtener_cafe_valido(eleccion: str, opciones: list) -> str:
     return eleccion
 
 
-def mostrar_reporte(dinero_maquina: float) -> None:
-    "Muestra los recursos disponibles y el dinero de la máquina."
+def mostrar_reporte(dinero_actual: float) -> None:
+    """Muestra los recursos disponibles y el dinero de la máquina."""
 
     for recurso in recursos:
         cantidad = recursos[recurso]
@@ -41,7 +41,7 @@ def mostrar_reporte(dinero_maquina: float) -> None:
             print(f"{unidad}.")
         else:
             print(f"{unidad}.")
-    print(f"Dinero: ${dinero_maquina:.2f}.")
+    print(f"Dinero: ${dinero_actual:.2f}.")
 
 
 def salir_programa() -> bool:
@@ -68,6 +68,7 @@ def salir_programa() -> bool:
 
 
 def reiniciar_maquina() -> None:
+    """Muestra el mensaje de reinicio y vuelve al menú principal."""
     esperar(0.2)
     print("Reiniciar")
     esperar(0.5)
@@ -109,17 +110,17 @@ def actualizar_recursos(cafe_elegido: str) -> None:
         recursos[ingrediente] -= MENU[cafe_elegido]["ingredientes"][ingrediente]
 
 
-def compra_exitosa(
-    total_monedas_usuario: float, costo_producto: float, cafe_producto: str
+def completar_compra(
+    total_pagado: float, costo_cafe: float, nombre_cafe: str
 ) -> float:
-    """Comprueba si el pago es suficiente."""
+    """Entrega el café si el pago cubre su precio y devuelve ese precio."""
 
-    if total_monedas_usuario >= costo_producto:
-        if total_monedas_usuario > costo_producto:
+    if total_pagado >= costo_cafe:
+        if total_pagado > costo_cafe:
             esperar(0.5)
-            print(f"Tu vuelto es {abs(costo_producto - total_monedas_usuario):.2f}")
+            print(f"Tu vuelto es {abs(costo_cafe - total_pagado):.2f}")
         esperar(0.2)
-        print(f"Entregando {cafe_producto}")
+        print(f"Entregando {nombre_cafe}")
         esperar(0.5)
         print("Espera unos segundos")
         esperar(0.5)
@@ -129,40 +130,40 @@ def compra_exitosa(
         esperar(1.0)
         print("   .")
         esperar(0.8)
-        print(f"¡Aquí tienes tu {cafe_producto}! Disfrútalo")
+        print(f"¡Aquí tienes tu {nombre_cafe}! Disfrútalo")
         esperar(0.8)
-        return costo_producto
+        return costo_cafe
     else:
         return 0
 
 
 def procesar_monedas(cafe: str) -> bool:
-    """Cuenta las monedas y devuelve el dinero si no alcanza."""
+    """Recibe las monedas y registra la venta si el pago es suficiente."""
     global dinero_maquina
     total = 0.0
     valores_monedas = {"monedas de 25 centavos": 0.25, "monedas de 10 centavos": 0.10, "monedas de 5 centavos": 0.05, "monedas de 1 centavo": 0.01}
     costo = MENU[cafe]["costo"]
-    indice = 0
+    tipos_procesados = 0
     print(f"Inserta monedas")
     try:
-        for elemento in valores_monedas:
+        for tipo_moneda in valores_monedas:
 
             print(f"\n{cafe.capitalize()} = ${costo}")
             print(f"(${costo - total:.2f}) dinero que necesitas para comprar\n")
-            cantidad_monedas = int(input(f"¿Cuántas {elemento}? ({valores_monedas[elemento]}): "))
-            total += valores_monedas[elemento] * cantidad_monedas
+            cantidad_monedas = int(input(f"¿Cuántas {tipo_moneda}? ({valores_monedas[tipo_moneda]}): "))
+            total += valores_monedas[tipo_moneda] * cantidad_monedas
             print(
-                f"Insertaste ${cantidad_monedas * valores_monedas[elemento]:.2f}\nTotal: ${total:.2f}\n"
+                f"Insertaste ${cantidad_monedas * valores_monedas[tipo_moneda]:.2f}\nTotal: ${total:.2f}\n"
             )
-            pago_exitoso = compra_exitosa(
-                total_monedas_usuario=total, costo_producto=costo, cafe_producto=cafe
+            monto_compra = completar_compra(
+                total_pagado=total, costo_cafe=costo, nombre_cafe=cafe
             )
-            if pago_exitoso:
-                dinero_maquina += pago_exitoso
+            if monto_compra:
+                dinero_maquina += monto_compra
                 return True
 
-            indice += 1
-            if total < costo and len(valores_monedas) == indice:
+            tipos_procesados += 1
+            if total < costo and len(valores_monedas) == tipos_procesados:
                 print(f"Lo siento, no hay suficiente dinero. Se devolvieron {total:.2f}.")
 
     except ValueError:
@@ -172,22 +173,24 @@ def procesar_monedas(cafe: str) -> bool:
     return False
 
 
-def recargar():
+def recargar_recursos() -> None:
+    """Agrega 500 unidades a cada recurso."""
     cantidad_recarga = 500
-    for elemento in recursos:
+    for recurso in recursos:
         unidad = "ml"        
-        recursos[elemento] += cantidad_recarga       
-        if elemento == "café":
+        recursos[recurso] += cantidad_recarga       
+        if recurso == "café":
             unidad = "g"
-        print(f"Se recargó la máquina con {cantidad_recarga} {unidad} de {elemento}")
+        print(f"Se recargó la máquina con {cantidad_recarga} {unidad} de {recurso}")
         esperar(1.3)
-        print(f"{elemento}: {recursos[elemento]} {unidad}.")
+        print(f"{recurso}: {recursos[recurso]} {unidad}.")
         esperar(0.7)
 
 # print(f"{unidad}.")            
 
 
 def preparar_cafe() -> None:
+    """Gestiona la elección del café, el pago y el descuento de recursos."""
     cafes_disponibles = list(MENU.keys())
 
     mostrar_menu_cafes()
@@ -205,6 +208,7 @@ def preparar_cafe() -> None:
 
 
 def menu_configuracion() -> None:
+    """Muestra y gestiona la configuración de la máquina."""
     global maquina_apagada
     print(f"\n1- Receta personalizada")
     print(f"2- Salir")
@@ -214,7 +218,7 @@ def menu_configuracion() -> None:
     opcion = input("")
     match opcion:
         case "0":
-            mostrar_reporte(dinero_maquina=dinero_maquina)
+            mostrar_reporte(dinero_actual=dinero_maquina)
         case "1":
             print("Cambiando ingredientes")
         case "2":
@@ -226,11 +230,12 @@ def menu_configuracion() -> None:
             print(f"Para ver los recursos, presiona 0:")
             print(f"Para recargar la máquina, presiona 41:")
         case "41":
-            recargar()
+            recargar_recursos()
         case _:
             print("Volviendo")
 
 def iniciar_maquina() -> None:
+    """Ejecuta el menú de la máquina hasta que se apaga."""
 
     print(arte.arte_cafeteria)
     while not maquina_apagada:
@@ -241,13 +246,13 @@ def iniciar_maquina() -> None:
         opcion = input()
         match opcion:
             case "0":
-                mostrar_reporte(dinero_maquina=dinero_maquina)
+                mostrar_reporte(dinero_actual=dinero_maquina)
             case "1":
                 preparar_cafe()
             case "2":
                 menu_configuracion()
             case "41":
-                recargar()
+                recargar_recursos()
             case _:
                 print("Debes escribir 1 o 2")
 
