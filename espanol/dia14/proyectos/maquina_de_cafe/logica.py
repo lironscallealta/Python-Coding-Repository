@@ -7,12 +7,17 @@ dinero_maquina = 0
 # NOTA: para escribir emojis en Windows, usa Windows + punto.
 
 
+def formatear_pesos(cantidad: int) -> str:
+    """Muestra un monto en pesos chilenos con separadores de miles."""
+    return f"${cantidad:,}".replace(",", ".")
+
+
 def mostrar_menu_cafes() -> None:
     """Muestra los cafés disponibles y sus precios."""
     contador = 0
     print("¿Qué te gustaría pedir?: ", end="")
     for nombre in MENU:
-        print(end=f"{nombre.capitalize()} ${MENU[nombre]["costo"]}")
+        print(end=f"{nombre.capitalize()} {formatear_pesos(MENU[nombre]['costo'])}")
         contador += 1
 
         if len(MENU) == contador:
@@ -29,7 +34,7 @@ def obtener_cafe_valido(eleccion: str, opciones: list) -> str:
     return eleccion
 
 
-def mostrar_reporte(dinero_actual: float) -> None:
+def mostrar_reporte(dinero_actual: int) -> None:
     """Muestra los recursos disponibles y el dinero de la máquina."""
 
     for recurso in recursos:
@@ -41,7 +46,7 @@ def mostrar_reporte(dinero_actual: float) -> None:
             print(f"{unidad}.")
         else:
             print(f"{unidad}.")
-    print(f"Dinero: ${dinero_actual:.2f}.")
+    print(f"Dinero: {formatear_pesos(dinero_actual)}.")
 
 
 def salir_programa() -> bool:
@@ -111,14 +116,14 @@ def actualizar_recursos(cafe_elegido: str) -> None:
 
 
 def completar_compra(
-    total_pagado: float, costo_cafe: float, nombre_cafe: str
-) -> float:
+    total_pagado: int, costo_cafe: int, nombre_cafe: str
+) -> int:
     """Entrega el café si el pago cubre su precio y devuelve ese precio."""
 
     if total_pagado >= costo_cafe:
         if total_pagado > costo_cafe:
             esperar(0.5)
-            print(f"Tu vuelto es {abs(costo_cafe - total_pagado):.2f}")
+            print(f"Tu vuelto es {formatear_pesos(total_pagado - costo_cafe)}")
         esperar(0.2)
         print(f"Entregando {nombre_cafe}")
         esperar(0.5)
@@ -137,39 +142,42 @@ def completar_compra(
         return 0
 
 
-def procesar_monedas(cafe: str) -> bool:
-    """Recibe las monedas y registra la venta si el pago es suficiente."""
+def procesar_pago(cafe: str) -> bool:
+    """Recibe billetes y monedas en pesos chilenos y registra la venta."""
     global dinero_maquina
-    total = 0.0
-    valores_monedas = {"monedas de 25 centavos": 0.25, "monedas de 10 centavos": 0.10, "monedas de 5 centavos": 0.05, "monedas de 1 centavo": 0.01}
+    denominaciones = {
+        10000: "billetes de $10.000",
+        5000: "billetes de $5.000",
+        2000: "billetes de $2.000",
+        1000: "billetes de $1.000",
+        500: "monedas de $500",
+        100: "monedas de $100",
+        10: "monedas de $10",
+    }
     costo = MENU[cafe]["costo"]
-    tipos_procesados = 0
-    print(f"Inserta monedas")
-    try:
-        for tipo_moneda in valores_monedas:
+    total = 0
+    print(f"\n{cafe.capitalize()} cuesta {formatear_pesos(costo)}.")
+    print("Ingresa la cantidad de billetes o monedas de cada valor.")
 
-            print(f"\n{cafe.capitalize()} = ${costo}")
-            print(f"(${costo - total:.2f}) dinero que necesitas para comprar\n")
-            cantidad_monedas = int(input(f"¿Cuántas {tipo_moneda}? ({valores_monedas[tipo_moneda]}): "))
-            total += valores_monedas[tipo_moneda] * cantidad_monedas
-            print(
-                f"Insertaste ${cantidad_monedas * valores_monedas[tipo_moneda]:.2f}\nTotal: ${total:.2f}\n"
-            )
-            monto_compra = completar_compra(
-                total_pagado=total, costo_cafe=costo, nombre_cafe=cafe
-            )
-            if monto_compra:
-                dinero_maquina += monto_compra
-                return True
+    for valor, nombre in denominaciones.items():
+        while True:
+            try:
+                cantidad = int(input(f"¿Cuántos {nombre}? ").strip())
+                if cantidad >= 0:
+                    break
+            except ValueError:
+                pass
+            print("Ingresa un número entero igual o mayor que cero.")
 
-            tipos_procesados += 1
-            if total < costo and len(valores_monedas) == tipos_procesados:
-                print(f"Lo siento, no hay suficiente dinero. Se devolvieron {total:.2f}.")
+        total += valor * cantidad
+        print(f"Total ingresado: {formatear_pesos(total)}")
 
-    except ValueError:
-        print("Ingresa un número entero para cada tipo de moneda.")
-        return procesar_monedas(cafe)
+        if total >= costo:
+            monto_compra = completar_compra(total, costo, cafe)
+            dinero_maquina += monto_compra
+            return True
 
+    print(f"Pago insuficiente. Se devolvieron {formatear_pesos(total)}.")
     return False
 
 
@@ -201,7 +209,7 @@ def preparar_cafe() -> None:
         print("La máquina necesita una recarga.")
         return
 
-    pago_exitoso = procesar_monedas(cafe_elegido)
+    pago_exitoso = procesar_pago(cafe_elegido)
 
     if pago_exitoso:
         actualizar_recursos(cafe_elegido)

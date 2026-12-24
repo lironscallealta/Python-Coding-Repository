@@ -4,7 +4,7 @@ MENU = {
             "agua": 50,
             "café": 18,
         },
-        "costo": 1.5,
+        "costo": 2500,
     },
     "latte": {
         "ingredientes": {
@@ -12,7 +12,7 @@ MENU = {
             "leche": 150,
             "café": 24,
         },
-        "costo": 2.5,
+        "costo": 4000,
     },
     "capuchino": {
         "ingredientes": {
@@ -20,7 +20,7 @@ MENU = {
             "leche": 100,
             "café": 24,
         },
-        "costo": 3.0,
+        "costo": 4500,
     }
 }
 
