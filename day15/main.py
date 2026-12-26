@@ -14,5 +14,6 @@ from prettytable import PrettyTable
 
 table = PrettyTable()
 table.add_column("Kubrick's film", ["2001: A Space Odyssey", "Clockwork Orange", "The Shining", "Full Metal Jacket", "Eyes Wide Shut"])
-
+table.add_column("Year", [1968, 1971, 1980, 1987, 1999])
+table.add_column("IMDb Rating (1/10)", [8.3, 8.2, 8.4, 8.2, 7.5])
 print(table)
