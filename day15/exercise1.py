@@ -1,15 +1,7 @@
-from turtle import Turtle, Screen
+'''Just messing around with Python libraries and how to implement them'''
 from prettytable import PrettyTable
 
-# rod = Turtle()
-# rod.shape("turtle")
-# rod.color()
-# rod.forward(100)
 
-# my_screen = Screen()
-# print(my_screen.canvheight)
-# print(my_screen.canvwidth)
-# my_screen.exitonclick()
 
 table = PrettyTable()
 table.add_column(
@@ -38,5 +30,5 @@ table.add_column(
     ],
 )
 table.align = "l"
-#AlignType: TypeAlias = Literal["l", "c", "r"]
+
 print(table)
