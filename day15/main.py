@@ -1,4 +1,6 @@
 from turtle import Turtle, Screen
+from prettytable import PrettyTable
+
 
 rod = Turtle()
 rod.shape("turtle")
