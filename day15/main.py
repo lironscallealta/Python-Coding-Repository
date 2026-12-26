@@ -37,4 +37,6 @@ table.add_column(
         "Tom Cruise",
     ],
 )
+table.align = "l"
+#AlignType: TypeAlias = Literal["l", "c", "r"]
 print(table)
