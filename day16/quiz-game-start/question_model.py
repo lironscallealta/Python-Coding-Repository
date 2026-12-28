@@ -1,5 +1,8 @@
 class Question:
 
-    def __init__(self, q_text, q_answer) -> None:
+    def __init__(self, q_text: str, q_answer: str) -> None:
         self.text = q_text
         self.answer = q_answer
+
+    def report(self):
+        print(f"{self.text} - {self.answer}")
