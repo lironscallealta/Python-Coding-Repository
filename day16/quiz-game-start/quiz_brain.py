@@ -1,5 +1,4 @@
 class QuizBrain:
-
     def __init__(self, q_list) -> None:
         self.question_number = 0
         self.question_list = q_list
@@ -27,3 +26,4 @@ class QuizBrain:
             print("That's wrong")
         print(f"The correct answer was: {correct_answer}")
         print(f"Your current score is: {self.score}/{self.question_number}")
+        print(f"\n")
