@@ -13,23 +13,3 @@ for question in question_data:
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# for i in range(len(question_data)):
-#     text = question_data[i]["text"]
-#     answer = question_data[i]["answer"]
-#     question_bank.append(Question(text, answer))
-
-#print(question_bank)
