@@ -6,17 +6,20 @@ class QuizBrain:
         self.score = 0
         self.wrong = 0
 
+    def still_has_questions(self) -> bool:
+        return self.question_number < len(self.question_list)
+
     def next_question(self):
 
         current_question = self.question_list[self.question_number]
         self.question_number += 1
-        user_answer = input(
-            f"wrong: {self.wrong}\nscore: {self.score}\nQ.{self.question_number}. {current_question.text}(True/False):\n"
+        input(
+            f"Q.{self.question_number}. {current_question.text}(True/False):\n"
         ).capitalize()
-        if user_answer == current_question.answer:
-            print("You hit it +1")
-            self.score += 1
-        else:
-            print("Wrong")
-            self.wrong += 1
-        
+
+        # if user_answer == current_question.answer:
+        #     print("You hit it +1")
+        #     self.score += 1
+        # else:
+        #     print("Wrong")
+        #     self.wrong += 1

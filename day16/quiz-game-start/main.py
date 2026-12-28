@@ -11,5 +11,5 @@ for question in question_data:
 
 quiz = QuizBrain(q_list=question_bank)
 
-for i in range(len(question_bank)):
+while quiz.still_has_questions():
     quiz.next_question()
