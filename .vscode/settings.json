@@ -4,5 +4,6 @@
     "editor.insertSpaces": true,
     "editor.detectIndentation": false,
     "editor.autoIndent": "full"
-  }
+  },
+  "python-envs.defaultEnvManager": "ms-python.python:system"
 }

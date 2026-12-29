@@ -1,4 +1,5 @@
-from turtle import Turtle, Screen
+from turtle import Screen, Turtle
+import heroes 
 
 screen = Screen()
 tim = Turtle()
@@ -10,3 +11,4 @@ for times in range(4):
 
 
 screen.exitonclick()
+
