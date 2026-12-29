@@ -1,6 +1,7 @@
 from turtle import Screen, Turtle
 import heroes 
 
+'''drawing a square'''
 screen = Screen()
 tim = Turtle()
 tim.shape("arrow")
@@ -11,4 +12,5 @@ for times in range(4):
 
 
 screen.exitonclick()
+
 
