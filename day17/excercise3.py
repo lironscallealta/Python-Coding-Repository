@@ -1,31 +1,35 @@
-"""challenge"""
-
-from turtle import Screen, Turtle, right, left, forward, backward
 import random
+import turtle as t
 
-screen = Screen()
-tim = Turtle()
-tim.shape("classic")
-tim.color("black")
+screen = t.Screen()
+tim = t.Turtle()
 step = 40
-screen.colormode(255)
+counter = 5
 pen_size = 1
 pen_thinner = True
 
-directions = [0, 90, 180, 270]
-shapes = ["turtle", "arrow", "circle", "classic", "square"]
-counter = 5
-while True:
-    color1 = random.randint(0, 250)
-    color2 = random.randint(0, 250)
-    color3 = random.randint(0, 250)
-    random_colors_line = (color1, color2, color3)
-    tim.pencolor((random_colors_line))
-    tim.setheading(random.choice(directions))
-    tim.shape(random.choice(shapes))
 
-    tim.fd(step)
-    tim.pensize(pen_size)
+def random_color() -> tuple:
+    screen.colormode(255)
+    r = random.randint(0, 255)
+    g = random.randint(0, 255)
+    b = random.randint(0, 255)
+    return (r, g, b)
+
+
+def random_direcction():
+    directions = [0, 90, 180, 270]
+    return random.choice(directions)
+
+
+def random_shapes():
+    shapes = ["turtle", "arrow", "circle", "classic", "square"]
+    return random.choice(shapes)
+
+def ramdow_walk():
+
+    global pen_size, counter, pen_thinner
+
     if pen_size == 10 or (not pen_thinner and not pen_size == 1):
         pen_size -= 1
         pen_thinner = False
@@ -37,4 +41,13 @@ while True:
         pen_thinner = True
         counter -= 1
         tim.speed(counter)
-    print(counter)
+
+
+while True:
+
+    tim.pencolor(random_color())
+    tim.setheading(random_direcction())
+    tim.shape(random_shapes())
+    tim.fd(step)
+    tim.pensize(pen_size)
+    ramdow_walk()
