@@ -21,7 +21,7 @@ while True:
     color3 = random.randint(0, 250)
     random_colors_line = (color1, color2, color3)
     tim.pencolor((random_colors_line))
-    tim.right(random.choice(directions))
+    tim.setheading(random.choice(directions))
 
     tim.fd(step)
     tim.pensize(pen_size)
