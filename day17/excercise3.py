@@ -1,0 +1,34 @@
+"""challenge"""
+
+from turtle import Screen, Turtle, right, left, forward, backward
+import random
+
+screen = Screen()
+tim = Turtle()
+tim.shape("classic")
+tim.color("black")
+step = 40
+screen.colormode(255)
+pen_size = 1
+pen_thinner = True
+
+directions = [0, 90, 180, 270]
+
+
+while True:
+    color1 = random.randint(0, 250)
+    color2 = random.randint(0, 250)
+    color3 = random.randint(0, 250)
+    random_colors_line = (color1, color2, color3)
+    tim.pencolor((random_colors_line))
+    tim.right(random.choice(directions))
+
+    tim.fd(step)
+    tim.pensize(pen_size)
+    if pen_size == 10 or (not pen_thinner and not pen_size == 1):
+        pen_size -= 1
+        pen_thinner = False
+
+    elif pen_thinner or pen_size == 1:
+        pen_size += 1
+        pen_thinner = True
