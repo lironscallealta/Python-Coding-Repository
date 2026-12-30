@@ -13,7 +13,7 @@ pen_size = 1
 pen_thinner = True
 
 directions = [0, 90, 180, 270]
-
+shapes = ["turtle", "arrow", "circle", "classic", "square"]
 
 while True:
     color1 = random.randint(0, 250)
@@ -22,6 +22,7 @@ while True:
     random_colors_line = (color1, color2, color3)
     tim.pencolor((random_colors_line))
     tim.setheading(random.choice(directions))
+    tim.shape(random.choice(shapes))
 
     tim.fd(step)
     tim.pensize(pen_size)
