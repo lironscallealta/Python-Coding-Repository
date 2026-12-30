@@ -14,7 +14,7 @@ pen_thinner = True
 
 directions = [0, 90, 180, 270]
 shapes = ["turtle", "arrow", "circle", "classic", "square"]
-
+counter = 5
 while True:
     color1 = random.randint(0, 250)
     color2 = random.randint(0, 250)
@@ -29,7 +29,12 @@ while True:
     if pen_size == 10 or (not pen_thinner and not pen_size == 1):
         pen_size -= 1
         pen_thinner = False
+        counter += 1
+        tim.speed(counter)
 
     elif pen_thinner or pen_size == 1:
         pen_size += 1
         pen_thinner = True
+        counter -= 1
+        tim.speed(counter)
+    print(counter)
