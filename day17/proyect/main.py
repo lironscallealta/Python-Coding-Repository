@@ -1,21 +1,21 @@
-import colorgram as c
+from extrancting_color import list_outcome as colors_selection
+import turtle as t
+#10 x 10 canva
+#Dots 20 and space arround 50
 
-directory = r"""day17\proyect\images\hirst_painting.jpg"""
-colors = c.extract(directory, 6)
-lenght_colors = len(colors)
-dict_colors = {}
-list_color_tuple = []
-list_color_colorgram_class = []
-for _ in range(lenght_colors):
-    dict_colors[_] = colors[_].rgb
-
-for _ in range(lenght_colors):
-    list_color_tuple.append(tuple(colors[_].rgb))
-
-for _ in range(lenght_colors):
-    list_color_colorgram_class.append(colors[_].rgb)
+screen = t.Screen()
+tim =  t.Turtle()
+tim.shape("circle")
+tim.penup()
+while True:
+    tim.fd(20)
+    print(tim.heading())
 
 
 
 
 
+
+
+
+screen.exitonclick()
