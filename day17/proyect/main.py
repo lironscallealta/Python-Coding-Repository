@@ -23,6 +23,7 @@ counter_ = 0
 
 while True:
     tim.dot(20, r.choice(colors))  
+    tim.fd(steps)
     screen.update()
     time.sleep(0.2)
 
