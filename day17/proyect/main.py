@@ -2,37 +2,40 @@ from extrancting_color import list_outcome as colors
 import turtle as t
 import random as r
 import time
-# 10 x 10 canva
-# Dots 20 and space arround 50
 
-screen = t.Screen()
-tim = t.Turtle()
-t.hideturtle()
-tim.shape("circle")
-tim.shapesize(2, 2)
-tim.penup()
+# 10 x 10 canvas
+# Dots 20 and space around 50
+
 t.colormode(255)
-screen.screensize(10, 10)
+screen = t.Screen()
+screen.tracer(0)  # before get into bucle
+tim = t.Turtle()
+tim.penup()
+tim.hideturtle()
+
+initial_pos_x_and_y = -250
+tim.setpos(initial_pos_x_and_y, initial_pos_x_and_y)
+
 steps = 50
-tim.speed(1)
-
-tim.setpos(-250,-250)
-
-
+changing = 50  # stars from 50
+counter = 0
+counter_ = 0
 
 while True:
-    tim.color(r.choice(colors))   
-    tim.forward(steps)
-    time.sleep(0.2)
-    screen.tracer(0)
+    tim.dot(20, r.choice(colors))  
     screen.update()
-    
-    
+    time.sleep(0.2)
+
+    counter += 1
+
+    if counter == 10:
+        counter = 0
+        tim.setpos(initial_pos_x_and_y, initial_pos_x_and_y + changing)
+        print(tim.pos())
+        changing += steps
+        counter_ += 1
+
+    if counter_ == 10:
+        break
 
 screen.exitonclick()
-
-
-
-
-
-tim.color(r.choice(colors))
