@@ -13,7 +13,7 @@ for _ in range(lenght_colors):
     list_color_tuple.append(tuple(colors[_].rgb))
 
 list_outcome = [
-    (241, 249, 245),
+    
     (238, 220, 114),
     (21, 111, 190),
     (217, 64, 98),
