@@ -22,7 +22,6 @@ screen.setup(width=500, height=400)
 colors = ["red", "blue", "green", "yellow"]
 is_a_number = False
 screen.title("Who wins?")
-is_a_number_correct = False
 number_tortles = 0
 turtles = {}
 separation = 0
@@ -31,6 +30,7 @@ coor_y = 0
 initial_separation = 0
 colors_sets = ["red", "green", "yellow", "blue"]
 
+is_a_number_correct = False
 while not is_a_number_correct:
     check_amount_tortles = screen.textinput(
         "Write a number between 2 and 4",
@@ -67,12 +67,11 @@ for _ in range(number_tortles):
 
 for turtle in turtles:
    
-    any_turtle = turtles[turtle]
-
-    any_turtle.penup()
-    any_turtle.goto(x=coor_x, y=coor_y + separation)
+    turtle = turtles[turtle]
+    turtle.penup()
+    turtle.goto(x=coor_x, y=coor_y + separation)
     separation += initial_separation
-    any_turtle.pendown()
+    turtle.pendown()
 
 
 bet = True
