@@ -3,40 +3,32 @@ from turtle import Turtle, Screen
 tim = Turtle()
 screen = Screen()
 
+by_arrows = {"up": "Up", "down": "Down", "left": "Left", "right": "Right"}
+by_keys = {"up": "w", "down": "s", "left": "a", "right": "d"}
 
 
-def move_forward():
-    tim.fd(10)
-
-def move_backward():
-    tim.back(10)
-
-def move_right():
-    tim.right(10)
-
-def move_left():
-    tim.left(10)
+def movement(arrows_or_keys: dict[str, str], speed: int):
     
-    
-    
+    def move_forward():
+        tim.fd(speed)    
+
+    def move_backward():
+        tim.back(speed)
+
+    def move_right():
+        tim.right(speed)
+
+    def move_left():
+        tim.left(speed)
+
+    screen.onkey(fun=move_forward, key=arrows_or_keys["up"])
+    screen.onkey(fun=move_backward, key=arrows_or_keys["down"])
+    screen.onkey(fun=move_left, key=arrows_or_keys["left"])
+    screen.onkey(fun=move_right, key=arrows_or_keys["right"])
+
+
 screen.listen()
-screen.onkey(fun=move_forward, key= "w")
-# screen.onkey(fun=move_backward, key= "s")
-# screen.onkey(fun=move_right, key= "d")
-# screen.onkey(fun=move_left, key= "a")
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+move_speed = 10
+movement(arrows_or_keys= by_keys, speed= move_speed)
 screen.exitonclick()
