@@ -26,6 +26,7 @@ def random_shapes() -> str:
     shapes = ["turtle", "arrow", "circle", "classic", "square"]
     return random.choice(shapes)
 
+
 def ramdow_walk() -> None:
 
     global pen_size, counter, pen_thinner
