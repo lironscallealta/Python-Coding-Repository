@@ -46,12 +46,12 @@ def changing_orden_colors(colors: list[str]) -> list[str]:
 
 
 new_list_colors = changing_orden_colors(colors_sets)
-print(new_list_colors)
+
 
 is_a_number_correct = False
 while not is_a_number_correct:
     check_amount_tortles = screen.textinput(
-        "Write a number between 2 and 4",
+        "Write a number between 2 and 6",
         "How many competitors do you want to challenge?",
     )
     if check_amount_tortles is not None and check_amount_tortles.isdigit():
@@ -85,6 +85,11 @@ for _ in range(number_tortles):
 
 # alf = Turtle()
 # alf.color()
+
+while len(turtles) < len(new_list_colors):
+    new_list_colors.pop(-1)
+
+
 
 
 for turtle in turtles:
