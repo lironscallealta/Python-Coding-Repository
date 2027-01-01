@@ -8,7 +8,7 @@ by_keys = {"up": "w", "down": "s", "left": "a", "right": "d"}
 
 
 def movement(arrows_or_keys: dict[str, str], speed: int):
-    
+
     def move_forward():
         tim.fd(speed)    
 
@@ -21,10 +21,19 @@ def movement(arrows_or_keys: dict[str, str], speed: int):
     def move_left():
         tim.left(speed)
 
+    def clear():
+        tim.clear()
+        tim.hideturtle()
+        tim.penup()
+        tim.home()
+        tim.pendown()
+        tim.showturtle()
+
     screen.onkey(fun=move_forward, key=arrows_or_keys["up"])
     screen.onkey(fun=move_backward, key=arrows_or_keys["down"])
     screen.onkey(fun=move_left, key=arrows_or_keys["left"])
     screen.onkey(fun=move_right, key=arrows_or_keys["right"])
+    screen.onkey(fun=clear, key= "space")
 
 
 screen.listen()
