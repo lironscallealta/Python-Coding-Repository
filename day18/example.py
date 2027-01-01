@@ -6,6 +6,8 @@ another function (such as add, subtract, multiply, or divide) via the 'func'
 parameter and executes it using n1 and n2.
 '''
 
+"""Higher orden Function"""
+
 def add(n1, n2):
     return n1 + n2
 
