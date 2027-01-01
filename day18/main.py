@@ -21,9 +21,9 @@ def move_left():
     
 screen.listen()
 screen.onkey(fun=move_forward, key= "w")
-screen.onkey(fun=move_backward, key= "s")
-screen.onkey(fun=move_right, key= "d")
-screen.onkey(fun=move_left, key= "a")
+# screen.onkey(fun=move_backward, key= "s")
+# screen.onkey(fun=move_right, key= "d")
+# screen.onkey(fun=move_left, key= "a")
 
 
 
