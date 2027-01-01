@@ -29,7 +29,7 @@ separation = 0
 coor_x = -230
 coor_y = 0
 initial_separation = 0
-colors_sets = ["red", "green", "yellow", "blue"]
+colors_sets = ["red", "green", "yellow", "blue", "black", "purple"]
 
 
 def changing_orden_colors(colors: list[str]) -> list[str]:
@@ -56,7 +56,7 @@ while not is_a_number_correct:
     )
     if check_amount_tortles is not None and check_amount_tortles.isdigit():
         number_tortles = int(check_amount_tortles)
-        if 2 <= number_tortles <= 4:
+        if 2 <= number_tortles <= 6:
             is_a_number_correct = True
             match number_tortles:
                 case 2:
@@ -67,9 +67,13 @@ while not is_a_number_correct:
                     coor_y = -150
                     initial_separation = 150
                     break
-                case _:
+                case 4:
                     coor_y = -100
                     initial_separation = 80
+                    break
+                case _:
+                    coor_y = -100
+                    initial_separation = 50
                     break
 
 
@@ -96,7 +100,7 @@ bet = True
 while bet:
     user_bet = screen.textinput(
         title=f"Make your bet",
-        prompt=f"Which turtle will win the race ?\nEnter a color:{colors}",
+        prompt=f"Which turtle will win the race ?\nEnter a color:{new_list_colors}",
     )
     if user_bet in colors_sets:
         bet = False
