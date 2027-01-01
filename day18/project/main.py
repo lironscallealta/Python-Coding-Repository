@@ -44,16 +44,17 @@ while not is_a_number_correct:
 for _ in range(number_tortles):
     turtles[f"turtle_{_}"] = Turtle()
     turtle = turtles[f"turtle_{_}"]
-    turtle.shape('turtle') 
+    turtle.shape("turtle")
     turtle.color(colors_sets[_])
 
 # alf = Turtle()
 # alf.color()
 
+
 for turtle in turtles:
     separation += 100
     any_turtle = turtles[turtle]
-    
+
     any_turtle.penup()
     any_turtle.goto(x=coor_x, y=coor_y + separation)
     any_turtle.pendown()
