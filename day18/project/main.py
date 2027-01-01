@@ -27,7 +27,8 @@ number_tortles = 0
 turtles = {}
 separation = 0
 coor_x = -230
-coor_y = -230
+coor_y = 0
+initial_separation = 0
 colors_sets = ["red", "green", "yellow", "blue"]
 
 while not is_a_number_correct:
@@ -39,6 +40,19 @@ while not is_a_number_correct:
         number_tortles = int(check_amount_tortles)
         if 2 <= number_tortles <= 4:
             is_a_number_correct = True
+            match number_tortles:
+                case 2:
+                    coor_y = -100
+                    initial_separation = 200
+                    break
+                case 3:
+                    coor_y = -150
+                    initial_separation = 150
+                    break
+                case _:
+                    coor_y = -100
+                    initial_separation = 80
+                    break
 
 
 for _ in range(number_tortles):
@@ -52,11 +66,12 @@ for _ in range(number_tortles):
 
 
 for turtle in turtles:
-    separation += 100
+   
     any_turtle = turtles[turtle]
 
     any_turtle.penup()
     any_turtle.goto(x=coor_x, y=coor_y + separation)
+    separation += initial_separation
     any_turtle.pendown()
 
 # screen.title("Who wins?")
