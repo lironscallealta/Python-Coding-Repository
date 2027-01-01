@@ -1,4 +1,5 @@
 from turtle import Turtle, Screen
+from random import choice, choices
 
 """
 Turtle Coordinate System (default window: width = 500, height = 400)
@@ -30,6 +31,23 @@ coor_y = 0
 initial_separation = 0
 colors_sets = ["red", "green", "yellow", "blue"]
 
+
+def changing_orden_colors(colors: list[str]) -> list[str]:
+
+    new_orden_list = []
+
+    for _ in range(len(colors)):
+        new_orden = choice(colors_sets)
+        while new_orden in new_orden_list:
+            new_orden = choice(colors_sets)
+        new_orden_list.append(new_orden)
+
+    return new_orden_list
+
+
+new_list_colors = changing_orden_colors(colors_sets)
+print(new_list_colors)
+
 is_a_number_correct = False
 while not is_a_number_correct:
     check_amount_tortles = screen.textinput(
@@ -59,14 +77,14 @@ for _ in range(number_tortles):
     turtles[f"turtle_{_}"] = Turtle()
     turtle = turtles[f"turtle_{_}"]
     turtle.shape("turtle")
-    turtle.color(colors_sets[_])
+    turtle.color(new_list_colors[_])
 
 # alf = Turtle()
 # alf.color()
 
 
 for turtle in turtles:
-   
+
     turtle = turtles[turtle]
     turtle.penup()
     turtle.goto(x=coor_x, y=coor_y + separation)
@@ -75,10 +93,10 @@ for turtle in turtles:
 
 
 bet = True
-while bet:    
+while bet:
     user_bet = screen.textinput(
         title=f"Make your bet",
-        prompt=f"Which turtle will win the race ?\nEnter a color:{colors}"
+        prompt=f"Which turtle will win the race ?\nEnter a color:{colors}",
     )
     if user_bet in colors_sets:
         bet = False
