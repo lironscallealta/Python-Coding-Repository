@@ -24,7 +24,10 @@ is_a_number = False
 screen.title("Who wins?")
 is_a_number_correct = False
 number_tortles = 0
-
+turtles = {}
+separation = 0
+coor_x = -230
+coor_y = -230
 
 while not is_a_number_correct:
     check_amount_tortles = screen.textinput(
@@ -37,26 +40,28 @@ while not is_a_number_correct:
             is_a_number_correct = True
 
 
-turtles = {}
-hola = {}
-for _ in range(1, number_tortles + 1):
+for _ in range(number_tortles):
     turtles[f"turtle_{_}"] = Turtle()
 
+#alf = Turtle()
 
-print(turtles)
+for turtle in turtles:
+    separation += 100
+    any_turtle = turtles[turtle]
 
+    any_turtle.goto(x=coor_x, y=coor_y + separation)
 
-screen.title("Who wins?")
-user_bet = screen.textinput(
-    title=f"Make your bet",
-    prompt=f"Which turtle will win the race ?\nEnter a color:{colors}",
-)
-while user_bet not in colors:
-    screen.clear()
-    user_bet = screen.textinput(
-        title=f"Make your bet",
-        prompt=f"Which turtle will win the race ?\nEnter a color:{colors}",
-    )
+# screen.title("Who wins?")
+# user_bet = screen.textinput(
+#     title=f"Make your bet",
+#     prompt=f"Which turtle will win the race ?\nEnter a color:{colors}",
+# )
+# while user_bet not in colors:
+#     screen.clear()
+#     user_bet = screen.textinput(
+#         title=f"Make your bet",
+#         prompt=f"Which turtle will win the race ?\nEnter a color:{colors}",
+#     )
 
 
 screen.exitonclick()
