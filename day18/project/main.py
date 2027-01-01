@@ -1,17 +1,62 @@
 from turtle import Turtle, Screen
 
+"""
+Turtle Coordinate System (default window: width = 500, height = 400)
+
+                      +200 (y)
+                         ^
+                         |
+                         |          * (x > 0, y > 0)
+                         |
+  -250 (x) <------------(0, 0)------------> +250 (x)
+                         |
+                         |
+                         |
+                         v
+                      -200 (y)
+"""
+
 tim = Turtle()
 screen = Screen()
 screen.setup(width=500, height=400)
 colors = ["red", "blue", "green", "yellow"]
+is_a_number = False
 screen.title("Who wins?")
+is_a_number_correct = False
+number_tortles = 0
 
-user_bet = screen.textinput(title=f"Make your bet", prompt=f"Which turtle will win the race ?\nEnter a color:{colors}")
+
+while not is_a_number_correct:
+    check_amount_tortles = screen.textinput(
+        "Write a number between 2 and 4",
+        "How many competitors do you want to challenge?",
+    )
+    if check_amount_tortles is not None and check_amount_tortles.isdigit():
+        number_tortles = int(check_amount_tortles)
+        if 2 <= number_tortles <= 4:
+            is_a_number_correct = True
+
+
+turtles = {}
+hola = {}
+for _ in range(1, number_tortles + 1):
+    turtles[f"turtle_{_}"] = Turtle()
+
+
+print(turtles)
+
+
+screen.title("Who wins?")
+user_bet = screen.textinput(
+    title=f"Make your bet",
+    prompt=f"Which turtle will win the race ?\nEnter a color:{colors}",
+)
 while user_bet not in colors:
     screen.clear()
-    user_bet = screen.textinput(title=f"Make your bet", prompt=f"Which turtle will win the race ?\nEnter a color:{colors}")
-
-
+    user_bet = screen.textinput(
+        title=f"Make your bet",
+        prompt=f"Which turtle will win the race ?\nEnter a color:{colors}",
+    )
 
 
 screen.exitonclick()
