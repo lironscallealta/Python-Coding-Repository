@@ -28,6 +28,7 @@ turtles = {}
 separation = 0
 coor_x = -230
 coor_y = -230
+colors_sets = ["red", "green", "yellow", "blue"]
 
 while not is_a_number_correct:
     check_amount_tortles = screen.textinput(
@@ -42,14 +43,20 @@ while not is_a_number_correct:
 
 for _ in range(number_tortles):
     turtles[f"turtle_{_}"] = Turtle()
+    turtle = turtles[f"turtle_{_}"]
+    turtle.shape('turtle') 
+    turtle.color(colors_sets[_])
 
-#alf = Turtle()
+# alf = Turtle()
+# alf.color()
 
 for turtle in turtles:
     separation += 100
     any_turtle = turtles[turtle]
-
+    
+    any_turtle.penup()
     any_turtle.goto(x=coor_x, y=coor_y + separation)
+    any_turtle.pendown()
 
 # screen.title("Who wins?")
 # user_bet = screen.textinput(
