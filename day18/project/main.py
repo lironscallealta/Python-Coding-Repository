@@ -112,7 +112,7 @@ def turtles_in_places(positions: dict[str, int], turtles: dict[str, Turtle]) -> 
         turtle.pendown()
 
 
-def betting(colors_list :list[str]):
+def betting(colors_list :list[str]) -> str:
 
     while True:
         user_bet = screen.textinput(
@@ -121,6 +121,19 @@ def betting(colors_list :list[str]):
         )
         if user_bet in colors_list:
             return user_bet
+
+def speeds(max_speend: int) -> int:
+    from random import randint
+    speed = randint(0,max_speend)
+    return speed
+
+def race(turtles: dict[str, Turtle]):
+    for _ in turtles:
+        turtle_object = turtles[_]
+    
+    
+    
+    
 
 
 positions_and_numbers_of_turtles = position_and_amount_of_turtles()
@@ -132,6 +145,7 @@ turtles = colors_and_shapes_and_objets(
 checkin_list_len(len_turtle=turtles, len_colors=new_list_colors)
 turtles_in_places(positions=positions_and_numbers_of_turtles, turtles=turtles)
 your_bet = betting(new_list_colors)
+race(turtles)
 
 
 screen.exitonclick()
