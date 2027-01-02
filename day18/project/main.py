@@ -26,7 +26,6 @@ colors_sets = ["red", "green", "yellow", "blue", "black", "purple"]
 def changing_orden_colors(colors: list[str]) -> list[str]:
     new_orden_list = []
 
-
     for _ in range(len(colors)):
         new_orden = choice(colors)
         while new_orden in new_orden_list:
@@ -61,27 +60,27 @@ def position_and_amount_of_turtles() -> dict[str, int]:
                         coor_y = -100
                         initial_separation = 200
                         info_essencial["coor_y"] = coor_y
-                        info_essencial["initial_separation"] = initial_separation
+
                         break
                     case 3:
                         coor_y = -150
                         initial_separation = 150
                         info_essencial["coor_y"] = coor_y
-                        info_essencial["initial_separation"] = initial_separation
+
                         break
                     case 4:
                         coor_y = -100
                         initial_separation = 80
                         info_essencial["coor_y"] = coor_y
-                        info_essencial["initial_separation"] = initial_separation
+
                         break
                     case _:
                         coor_y = -100
                         initial_separation = 50
                         info_essencial["coor_y"] = coor_y
-                        info_essencial["initial_separation"] = initial_separation
-                        break
 
+                        break
+    info_essencial["initial_separation"] = initial_separation
     info_essencial["numbers_turtles"] = number_turtles
     return info_essencial
 
@@ -121,7 +120,6 @@ turtles = colors_and_shapes_and_objets(
 )
 checkin_list_len(len_turtle=turtles, len_colors=new_list_colors)
 turtles_in_places(positions=positions_and_numbers_of_turtles, turtles=turtles)
-
 
 
 bet = True
