@@ -23,7 +23,7 @@ screen.setup(width=500, height=400)
 colors = ["red", "blue", "green", "yellow"]
 is_a_number = False
 screen.title("Who wins?")
-number_tortles = 0
+
 turtles = {}
 separation = 0
 coor_x = -230
@@ -48,7 +48,7 @@ def changing_orden_colors(colors: list[str]) -> list[str]:
 
 new_list_colors = changing_orden_colors(colors_sets)
 
-def turtles_position() -> dict[str, int]:
+def turtles_position_and_amount() -> dict[str, int]:
 
     coor_x = 230
     coor_y = 0
@@ -94,12 +94,15 @@ def turtles_position() -> dict[str, int]:
             is_a_number_correct = True
     return info_essencial
 
-def colors_and_shapes():
-for _ in range(number_tortles):
-    turtles[f"turtle_{_}"] = Turtle()
-    turtle = turtles[f"turtle_{_}"]
-    turtle.shape("turtle")
-    turtle.color(new_list_colors[_])
+positions_and_numbers_of_turtles = turtles_position_and_amount() 
+number_tortles = positions_and_numbers_of_turtles["numbers_turles"]
+
+def colors_and_shapes(colors:list[str],how_many_turtles: int)->None:
+    for _ in range(number_tortles):
+        turtles[f"turtle_{_}"] = Turtle()
+        turtle = turtles[f"turtle_{_}"]
+        turtle.shape("turtle")
+        turtle.color(new_list_colors[_])
 
 # alf = Turtle()
 # alf.color()
@@ -109,14 +112,14 @@ while len(turtles) < len(new_list_colors):
 
 
 
+def turtles_in_places(separation: int) ->None:
+    for turtle in turtles:
 
-for turtle in turtles:
-
-    turtle = turtles[turtle]
-    turtle.penup()
-    turtle.goto(x=coor_x, y=coor_y + separation)
-    separation += initial_separation
-    turtle.pendown()
+        turtle = turtles[turtle]
+        turtle.penup()
+        turtle.goto(x=coor_x, y=coor_y + separation)
+        separation += initial_separation
+        turtle.pendown()
 
 
 bet = True
