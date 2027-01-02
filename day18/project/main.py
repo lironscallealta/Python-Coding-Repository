@@ -30,6 +30,7 @@ coor_x = -230
 coor_y = 0
 initial_separation = 0
 colors_sets = ["red", "green", "yellow", "blue", "black", "purple"]
+initial_separation = 0
 
 
 def changing_orden_colors(colors: list[str]) -> list[str]:
@@ -47,36 +48,53 @@ def changing_orden_colors(colors: list[str]) -> list[str]:
 
 new_list_colors = changing_orden_colors(colors_sets)
 
+def turtles_position() -> dict[str, int]:
 
-is_a_number_correct = False
-while not is_a_number_correct:
-    check_amount_tortles = screen.textinput(
-        "Write a number between 2 and 6",
-        "How many competitors do you want to challenge?",
-    )
-    if check_amount_tortles is not None and check_amount_tortles.isdigit():
-        number_tortles = int(check_amount_tortles)
-        if 2 <= number_tortles <= 6:
+    coor_x = 230
+    coor_y = 0
+    initial_separation = 0
+    number_tortles = 0
+    info_essencial = {"coor_x": coor_x, "coor_y": coor_y, "initial_separation": initial_separation, "numbers_turles":number_tortles}
+
+    is_a_number_correct = False
+    while not is_a_number_correct:
+        check_amount_tortles = screen.textinput(
+            "Write a number between 2 and 6",
+            "How many competitors do you want to challenge?",
+        )
+        if check_amount_tortles is not None and check_amount_tortles.isdigit():
+            number_tortles = int(check_amount_tortles)
+            if 2 <= number_tortles <= 6:
+               
+                match number_tortles:
+                    case 2:
+                        coor_y = -100
+                        initial_separation = 200
+                        info_essencial["coor_y"] = coor_y
+                        info_essencial["initial_separation"] = initial_separation
+                        break
+                    case 3:
+                        coor_y = -150
+                        initial_separation = 150
+                        info_essencial["coor_y"] = coor_y
+                        info_essencial["initial_separation"] = initial_separation
+                        break
+                    case 4:
+                        coor_y = -100
+                        initial_separation = 80
+                        info_essencial["coor_y"] = coor_y                        
+                        info_essencial["initial_separation"] = initial_separation
+                        break
+                    case _:
+                        coor_y = -100
+                        initial_separation = 50
+                        info_essencial["coor_y"] = coor_y                        
+                        info_essencial["initial_separation"] = initial_separation
+                        break
             is_a_number_correct = True
-            match number_tortles:
-                case 2:
-                    coor_y = -100
-                    initial_separation = 200
-                    break
-                case 3:
-                    coor_y = -150
-                    initial_separation = 150
-                    break
-                case 4:
-                    coor_y = -100
-                    initial_separation = 80
-                    break
-                case _:
-                    coor_y = -100
-                    initial_separation = 50
-                    break
+    return info_essencial
 
-
+def colors_and_shapes():
 for _ in range(number_tortles):
     turtles[f"turtle_{_}"] = Turtle()
     turtle = turtles[f"turtle_{_}"]
