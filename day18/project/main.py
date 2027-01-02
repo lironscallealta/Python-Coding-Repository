@@ -20,11 +20,8 @@ Turtle Coordinate System (default window: width = 500, height = 400)
 tim = Turtle()
 screen = Screen()
 screen.setup(width=500, height=400)
-colors = ["red", "blue", "green", "yellow"]
 is_a_number = False
 screen.title("Who wins?")
-
-
 separation = 0
 coor_x = -230
 coor_y = 0
@@ -46,7 +43,7 @@ def changing_orden_colors(colors: list[str]) -> list[str]:
     return new_orden_list
 
 
-def turtles_position_and_amount() -> dict[str, int]:
+def position_and_amount_of_turtles() -> dict[str, int]:
 
     coor_x = 230
     coor_y = 0
@@ -99,7 +96,7 @@ def turtles_position_and_amount() -> dict[str, int]:
     return info_essencial
 
 
-def colors_and_shapes(colors: list[str], how_many_turtles: int) -> dict[str, object]:
+def colors_and_shapes_and_objets(colors: list[str], how_many_turtles: int) -> dict[str, Turtle]:
     turtles = {}
     for _ in range(how_many_turtles):
         turtles[f"turtle_{_}"] = Turtle()
@@ -109,16 +106,14 @@ def colors_and_shapes(colors: list[str], how_many_turtles: int) -> dict[str, obj
     return turtles
 
 
-
-
 # alf = Turtle()
 # alf.color()
-def checkin_list_len(len_turtle: dict[str,object], len_colors: list[str]):
+def checkin_list_len(len_turtle: dict[str,Turtle], len_colors: list[str]):
     while len(len_turtle) < len(len_colors):
         new_list_colors.pop(-1)
 
 
-def turtles_in_places(separation: int) -> None:
+def turtles_in_places(separation: int, turtles: dict[str, Turtle]) -> None:
     for turtle in turtles:
 
         turtle = turtles[turtle]
@@ -127,13 +122,13 @@ def turtles_in_places(separation: int) -> None:
         separation += initial_separation
         turtle.pendown()
 
-positions_and_numbers_of_turtles = turtles_position_and_amount()
+positions_and_numbers_of_turtles = position_and_amount_of_turtles()
 turtles_features = positions_and_numbers_of_turtles["numbers_turles"]
 new_list_colors = changing_orden_colors(colors_sets)
-
 number_turtles = positions_and_numbers_of_turtles["numbers_turles"]
-colors_and_shapes(colors=new_list_colors, how_many_turtles=number_turtles)
-checkin_list_len()
+turtles = colors_and_shapes_and_objets(colors=new_list_colors, how_many_turtles=number_turtles)
+turtles_in_places(separation=initial_separation, turtles=turtles)
+checkin_list_len(len_turtle=turtles, len_colors=new_list_colors)
 
 
 bet = True
