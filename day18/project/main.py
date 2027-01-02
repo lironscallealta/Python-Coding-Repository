@@ -128,24 +128,25 @@ def speeds(max_speend: int) -> int:
     return speed
 
 def race(turtles: dict[str, Turtle]):
-    for _ in turtles:
-        turtle_object = turtles[_]
+    while True:
+        for _ in turtles:
+            turtle_object = turtles[_]
+            velocity = speeds(10)
+            turtle_object.fd(velocity)        
     
     
-    
-    
+def program():
+    positions_and_numbers_of_turtles = position_and_amount_of_turtles()
+    number_turtles = positions_and_numbers_of_turtles["numbers_turtles"]
+    new_list_colors = changing_orden_colors(colors_sets)
+    turtles = colors_and_shapes_and_objets(
+        colors=new_list_colors, how_many_turtles=number_turtles
+    )
+    checkin_list_len(len_turtle=turtles, len_colors=new_list_colors)
+    turtles_in_places(positions=positions_and_numbers_of_turtles, turtles=turtles)
+    your_bet = betting(new_list_colors)
+    race(turtles)
 
-
-positions_and_numbers_of_turtles = position_and_amount_of_turtles()
-number_turtles = positions_and_numbers_of_turtles["numbers_turtles"]
-new_list_colors = changing_orden_colors(colors_sets)
-turtles = colors_and_shapes_and_objets(
-    colors=new_list_colors, how_many_turtles=number_turtles
-)
-checkin_list_len(len_turtle=turtles, len_colors=new_list_colors)
-turtles_in_places(positions=positions_and_numbers_of_turtles, turtles=turtles)
-your_bet = betting(new_list_colors)
-race(turtles)
-
+program()
 
 screen.exitonclick()
