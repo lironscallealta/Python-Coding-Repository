@@ -24,7 +24,7 @@ colors = ["red", "blue", "green", "yellow"]
 is_a_number = False
 screen.title("Who wins?")
 
-turtles = {}
+
 separation = 0
 coor_x = -230
 coor_y = 0
@@ -46,15 +46,18 @@ def changing_orden_colors(colors: list[str]) -> list[str]:
     return new_orden_list
 
 
-new_list_colors = changing_orden_colors(colors_sets)
-
 def turtles_position_and_amount() -> dict[str, int]:
 
     coor_x = 230
     coor_y = 0
     initial_separation = 0
-    number_tortles = 0
-    info_essencial = {"coor_x": coor_x, "coor_y": coor_y, "initial_separation": initial_separation, "numbers_turles":number_tortles}
+    number_turtles = 0
+    info_essencial = {
+        "coor_x": coor_x,
+        "coor_y": coor_y,
+        "initial_separation": initial_separation,
+        "numbers_turtles": number_turtles,
+    }
 
     is_a_number_correct = False
     while not is_a_number_correct:
@@ -63,10 +66,10 @@ def turtles_position_and_amount() -> dict[str, int]:
             "How many competitors do you want to challenge?",
         )
         if check_amount_tortles is not None and check_amount_tortles.isdigit():
-            number_tortles = int(check_amount_tortles)
-            if 2 <= number_tortles <= 6:
-               
-                match number_tortles:
+            number_turtles = int(check_amount_tortles)
+            if 2 <= number_turtles <= 6:
+
+                match number_turtles:
                     case 2:
                         coor_y = -100
                         initial_separation = 200
@@ -82,37 +85,40 @@ def turtles_position_and_amount() -> dict[str, int]:
                     case 4:
                         coor_y = -100
                         initial_separation = 80
-                        info_essencial["coor_y"] = coor_y                        
+                        info_essencial["coor_y"] = coor_y
                         info_essencial["initial_separation"] = initial_separation
                         break
                     case _:
                         coor_y = -100
                         initial_separation = 50
-                        info_essencial["coor_y"] = coor_y                        
+                        info_essencial["coor_y"] = coor_y
                         info_essencial["initial_separation"] = initial_separation
                         break
-            is_a_number_correct = True
+            
+    info_essencial["numbers_turtles"] = number_turtles
     return info_essencial
 
-positions_and_numbers_of_turtles = turtles_position_and_amount() 
-number_tortles = positions_and_numbers_of_turtles["numbers_turles"]
 
-def colors_and_shapes(colors:list[str],how_many_turtles: int)->None:
-    for _ in range(number_tortles):
+def colors_and_shapes(colors: list[str], how_many_turtles: int) -> dict[str, object]:
+    turtles = {}
+    for _ in range(how_many_turtles):
         turtles[f"turtle_{_}"] = Turtle()
         turtle = turtles[f"turtle_{_}"]
         turtle.shape("turtle")
-        turtle.color(new_list_colors[_])
+        turtle.color(colors[_])
+    return turtles
+
+
+
 
 # alf = Turtle()
 # alf.color()
+def checkin_list_len(len_turtle: dict[str,object], len_colors: list[str]):
+    while len(len_turtle) < len(len_colors):
+        new_list_colors.pop(-1)
 
-while len(turtles) < len(new_list_colors):
-    new_list_colors.pop(-1)
 
-
-
-def turtles_in_places(separation: int) ->None:
+def turtles_in_places(separation: int) -> None:
     for turtle in turtles:
 
         turtle = turtles[turtle]
@@ -120,6 +126,14 @@ def turtles_in_places(separation: int) ->None:
         turtle.goto(x=coor_x, y=coor_y + separation)
         separation += initial_separation
         turtle.pendown()
+
+positions_and_numbers_of_turtles = turtles_position_and_amount()
+turtles_features = positions_and_numbers_of_turtles["numbers_turles"]
+new_list_colors = changing_orden_colors(colors_sets)
+
+number_turtles = positions_and_numbers_of_turtles["numbers_turles"]
+colors_and_shapes(colors=new_list_colors, how_many_turtles=number_turtles)
+checkin_list_len()
 
 
 bet = True
